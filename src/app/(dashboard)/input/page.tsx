@@ -314,7 +314,7 @@ function InputForm() {
     } else if (ubps) {
       // Restore from sessionStorage if no URL search params exist
       try {
-        const saved = sessionStorage.getItem('siat_input_form_state');
+        const saved = sessionStorage.getItem('rekadaya_input_form_state');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed.testYear) setTestYear(parsed.testYear);
@@ -340,7 +340,7 @@ function InputForm() {
           testYear,
           testEvent,
         };
-        sessionStorage.setItem('siat_input_form_state', JSON.stringify(stateToSave));
+        sessionStorage.setItem('rekadaya_input_form_state', JSON.stringify(stateToSave));
 
         const params = new URLSearchParams();
         params.set('assetId', selectedAssetId);

@@ -3,7 +3,7 @@ version: '3.8'
 services:
   oracle:
     image: gvenzl/oracle-xe:21-slim
-    container_name: db-oracle
+    container_name: rekadaya-oracle-db
     restart: unless-stopped
     ports:
       - '1521:1521'
@@ -12,7 +12,7 @@ services:
       APP_USER: db_admin
       APP_USER_PASSWORD: db_secret_2024
     volumes:
-      - db_oracledata:/opt/oracle/oradata
+      - rekadaya-db-data:/opt/oracle/oradata
 
 volumes:
-  db_oracledata:
+  rekadaya-db-data:

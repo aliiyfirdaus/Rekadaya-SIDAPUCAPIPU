@@ -1,6 +1,13 @@
 {
-  "name": "sistem-digitalisasi-assesment-peralatan-utama-pembangkit-listrik",
-  "version": "0.2.0",
+  "name": "rekadaya-asset-assessment-system",
+  "version": "1.0.0",
+  "description": "Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik - PT Rekadaya",
+  "author": "PT Rekadaya",
+  "repository": {
+    "type": "git",
+    "url": "TODO_REKADAYA_REPO_URL"
+  },
+  "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,6 +16,7 @@
     "lint": "eslint",
     "seed": "npx tsx src/scripts/seed-clean.ts",
     "seed:clean": "npx tsx src/scripts/seed-clean.ts",
+    "seed:dummy": "node src/scripts/seed-dummy-all-jenis.js",
     "sync-db": "npx tsx src/scripts/sync-db.ts",
     "typeorm": "npx typeorm-ts-node-commonjs"
   },
