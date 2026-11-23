@@ -11,6 +11,7 @@ import { requirePermission } from '@/lib/auth/rbac';
 import { aggregateAssetStatus } from '@/lib/scoring/aggregateAssetStatus';
 import { mapQualitativeValueToNumber, isQuantitativeThreshold } from '@/lib/scoring/calculateScore';
 import type { JudgementLabel } from '@/types';
+import { brand } from '@/config/brand';
 // @ts-ignore
 import XLSXStyle from 'xlsx-js-style';
 
@@ -453,6 +454,14 @@ export async function GET(request: Request) {
       const safeSheetName = sanitizeSheetName(groupName, usedSheetNames);
       XLSXStyle.utils.book_append_sheet(wb, ws, safeSheetName);
     }
+
+    wb.Props = {
+      Title: 'Master Database Assessment',
+      Subject: 'Hasil Assessment Kondisi Peralatan Pembangkit',
+      Author: brand.vendorName,
+      Company: brand.clientName || brand.vendorName,
+      CreatedDate: new Date(),
+    };
 
     const buf = XLSXStyle.write(wb, { type: 'buffer', bookType: 'xlsx' });
 

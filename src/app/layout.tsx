@@ -2,11 +2,17 @@ import 'reflect-metadata';
 import type { Metadata } from "next";
 import { Providers } from "./providers";
 import "./globals.css";
+import { brand } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: "Sistem Digitalisasi Assesment Peralatan Utama Pembangkit Listrik",
-  description:
-    "Aplikasi web internal PT PLN Indonesia Power untuk digitalisasi assessment kondisi peralatan utama pembangkit listrik.",
+  title: {
+    default: brand.productName,
+    template: `%s | ${brand.productName}`,
+  },
+  description: `${brand.productTagline} oleh ${brand.vendorName}.`,
+  icons: {
+    icon: brand.faviconPath,
+  },
 };
 
 export default function RootLayout({

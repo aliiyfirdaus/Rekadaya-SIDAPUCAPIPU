@@ -255,7 +255,7 @@ export default function InformasiAssetPage() {
             {level === 4 && activeAsset ? `Spesifikasi teknis & pengujian terakhir ${activeAsset.jenisAsset?.name || 'Trafo'} (${activeAsset.name}) — ${activeAsset.unitName}.`
               : level === 3 ? `Pilih peralatan pada ${selectedUnitName}.`
               : level === 2 ? `Pilih unit pembangkit pada ${activeUbp?.name}.`
-              : 'Pilih Unit Bisnis Pemeliharaan (UBP) untuk melihat aset transformator.'}
+              : 'Pilih Unit Bisnis (UBP) untuk melihat aset transformator.'}
           </p>
         </div>
         <div className="flex items-center gap-2 w-full md:w-auto shrink-0 justify-end">
@@ -330,7 +330,7 @@ export default function InformasiAssetPage() {
               {level === 1 && (
                 <div className="space-y-3">
                   <h3 className="text-xs font-semibold text-on-surface-variant font-mono uppercase tracking-wider">
-                    Pilih Unit Bisnis Pemeliharaan (UBP)
+                    Pilih Unit Bisnis (UBP)
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     {ubps?.map((ubp: any) => {
@@ -850,13 +850,13 @@ export default function InformasiAssetPage() {
 
             <div className="p-5 space-y-4">
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                Unduh seluruh data hasil pengujian terverifikasi ke dalam format berkas Excel berstandar Master Database Assessment PLN.
+                Unduh seluruh data hasil pengujian terverifikasi ke dalam format berkas Excel berstandar Master Database Assessment.
               </p>
 
               {/* Filter UBP */}
               <div>
                 <label className="block text-[10px] font-mono font-bold tracking-wider text-on-surface-variant uppercase mb-1.5">
-                  Unit Bisnis Pembangkitan (UBP)
+                  Unit Bisnis (UBP)
                 </label>
                 <FilterSelect
                   value={exportUbpId === 'ALL' ? '' : exportUbpId}

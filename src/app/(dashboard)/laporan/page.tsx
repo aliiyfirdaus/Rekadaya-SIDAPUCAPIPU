@@ -444,7 +444,7 @@ export default function LaporanPage() {
                               {dir.name}
                             </h3>
                             <p className="text-on-surface-variant text-xs mt-1">
-                              Unit Bisnis Pembangkitan
+                              Unit Bisnis
                             </p>
                           </div>
                         </div>

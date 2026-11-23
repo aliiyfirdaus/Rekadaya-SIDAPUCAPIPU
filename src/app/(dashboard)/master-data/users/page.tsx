@@ -258,7 +258,7 @@ export default function UserManagementPage() {
         <div>
           <h2 className="text-2xl font-bold text-on-surface tracking-tight">Kelola Pengguna</h2>
           <p className="text-xs text-on-surface-variant mt-0.5">
-            Konfigurasi akun, peran otorisasi, dan hak akses Unit Bisnis (UBP) PLN.
+            Konfigurasi akun, peran otorisasi, dan hak akses Unit Bisnis (UBP).
           </p>
         </div>
         <button
@@ -534,7 +534,7 @@ export default function UserManagementPage() {
                   <input
                     type="email"
                     required
-                    placeholder="alifirdaus@pln.co.id"
+                    placeholder="operator@TODO_REKADAYA_DOMAIN"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-surface-container-low border border-surface-border rounded-lg py-2 px-3 text-xs focus:ring-1 focus:ring-primary focus:border-primary outline-none focus:bg-white transition-all font-medium"

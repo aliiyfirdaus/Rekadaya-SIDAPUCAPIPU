@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
 import { useMemo } from 'react';
+import { brand } from '@/config/brand';
 
 const NAV_ITEMS = [
   { href: '/dashboard', icon: 'dashboard', label: 'Dashboard', roles: ['VIEWER', 'INPUT', 'QC', 'ADMIN'] },
@@ -72,8 +73,22 @@ export default function DashboardLayout({
       {/* ===== Side Navigation Bar ===== */}
       <aside className="h-screen w-64 fixed left-0 top-0 bg-surface-container border-r border-surface-border flex flex-col py-6 z-50">
         {/* Logo / Brand */}
-        <div className="px-6 mb-8 flex justify-center">
-          <img src="/logofix.webp" alt="PLN Logo" className="h-10 w-auto object-contain" />
+        <div className="px-6 mb-8 flex flex-col items-center text-center gap-1.5">
+          <div className="bg-white px-3 py-2 rounded-lg border border-surface-border shadow-xs w-full flex items-center justify-center">
+            <img
+              src={brand.clientLogoPath || brand.logoPath}
+              alt={brand.clientName || brand.vendorName}
+              className="h-9 w-auto max-w-full object-contain"
+            />
+          </div>
+          {brand.clientName && (
+            <p className="text-xs font-bold text-on-surface truncate max-w-full px-1">{brand.clientName}</p>
+          )}
+          {brand.poweredBy && (
+            <p className="text-[10px] font-mono text-on-surface-variant/80">
+              {brand.clientName ? `Powered by ${brand.vendorName}` : brand.vendorName}
+            </p>
+          )}
         </div>
 
         {/* Navigation */}
@@ -177,6 +192,14 @@ export default function DashboardLayout({
             </div>
           )}
         </main>
+
+        {/* Footer */}
+        <footer className="py-4 px-6 border-t border-surface-border text-xs text-on-surface-variant flex flex-col sm:flex-row justify-between items-center gap-2 mt-auto bg-surface">
+          <span>&copy; {new Date().getFullYear()} {brand.vendorName}. All rights reserved.</span>
+          {brand.clientName && brand.poweredBy && (
+            <span className="font-mono text-[11px]">Powered by {brand.vendorName}</span>
+          )}
+        </footer>
       </div>
     </div>
   );

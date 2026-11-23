@@ -660,7 +660,7 @@ export default function UbpAssetManagementPage() {
                 <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider">Nama UBP</label>
                 <input
                   type="text"
-                  placeholder="Contoh: UBP SEMARANG"
+                  placeholder="Contoh: UNIT BISNIS A"
                   value={ubpName}
                   onChange={(e) => setUbpName(e.target.value)}
                   className="w-full bg-surface-container-low border border-surface-border rounded-lg text-sm py-2.5 px-3 focus:ring-primary focus:border-primary"
@@ -714,7 +714,7 @@ export default function UbpAssetManagementPage() {
                 <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider">Nama Unit Pembangkit</label>
                 <input
                   type="text"
-                  placeholder="Contoh: PLTU SEMARANG UNIT 1"
+                  placeholder="Contoh: Plant A Unit 1"
                   value={unitName}
                   onChange={(e) => setUnitName(e.target.value)}
                   className="w-full bg-surface-container-low border border-surface-border rounded-lg text-sm py-2.5 px-3 focus:ring-primary focus:border-primary"

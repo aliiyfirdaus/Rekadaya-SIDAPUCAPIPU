@@ -3,6 +3,7 @@
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, Suspense } from 'react';
+import { brand } from '@/config/brand';
 
 function LoginForm() {
   const router = useRouter();
@@ -50,20 +51,26 @@ function LoginForm() {
 
         <div className="relative z-10">
           <div className="inline-block bg-white/95 px-5 py-3 rounded-2xl shadow-md border border-white/20 backdrop-blur-xs">
-            <img src="/logofix.webp" alt="PLN Logo" className="h-9 w-auto object-contain" />
+            <div className="flex items-center gap-3">
+              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-9 w-auto object-contain" />
+              {brand.clientName && (
+                <div className="border-l border-surface-border pl-3 text-xs font-bold text-on-surface">
+                  {brand.clientName}
+                </div>
+              )}
+            </div>
           </div>
         </div>
         <div className="relative z-10 my-auto">
-          <h2 className="text-4xl lg:text-[52px] font-extrabold text-white leading-[1.08] tracking-tight max-w-2xl">
-            Sistem Digitalisasi
-            <span className="text-[#FFDE00] block mt-3.5 text-2.5xl lg:text-[42px] font-extrabold leading-[1.12] drop-shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
-              Assesment Peralatan Utama
-              <span className="block mt-1.5">Pembangkit Listrik</span>
-            </span>
+          <h2 className="text-4xl lg:text-[50px] font-extrabold text-white leading-[1.12] tracking-tight max-w-2xl">
+            {brand.productName}
           </h2>
-          <p className="text-sky-100/90 text-sm lg:text-base max-w-lg mt-8 leading-relaxed font-normal">
-            Platform reporting dan trending hasil assessment peralatan utama pembangkit Listrik PT PLN Indonesia Power – Unit Bisnis Pemeliharaan.
+          <p className="text-sky-100/90 text-sm lg:text-base max-w-lg mt-6 leading-relaxed font-normal">
+            {brand.productTagline}
           </p>
+          <div className="mt-8 pt-4 border-t border-white/20 text-xs text-sky-100/80 font-mono">
+            {brand.clientName && brand.poweredBy ? `${brand.clientName} • Powered by ${brand.vendorName}` : brand.vendorName}
+          </div>
         </div>
 
 
@@ -73,10 +80,14 @@ function LoginForm() {
       <div className="flex-1 flex items-center justify-center p-8 bg-surface-background">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
-          <div className="lg:hidden flex justify-center mb-10">
-            <div className="bg-white p-3 rounded-lg shadow-sm">
-              <img src="/logofix.webp" alt="PLN Logo" className="h-12 w-auto object-contain" />
+          <div className="lg:hidden flex flex-col items-center justify-center mb-10 gap-2">
+            <div className="bg-white p-3 rounded-lg shadow-sm border border-surface-border flex items-center gap-3">
+              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-10 w-auto object-contain" />
+              {brand.clientName && <span className="font-bold text-sm text-on-surface">{brand.clientName}</span>}
             </div>
+            {brand.clientName && brand.poweredBy && (
+              <span className="text-[10px] text-on-surface-variant font-mono">Powered by {brand.vendorName}</span>
+            )}
           </div>
 
           <div className="mb-8">
@@ -110,7 +121,7 @@ function LoginForm() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@pln.co.id"
+                  placeholder="admin@TODO_REKADAYA_DOMAIN"
                   required
                   autoComplete="email"
                   className="w-full pl-10 pr-4 py-3 bg-white border-2 border-outline-variant rounded-lg text-sm focus:border-primary focus:ring-0 transition-colors"
@@ -170,10 +181,13 @@ function LoginForm() {
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-surface-border">
-            <p className="text-center text-xs text-on-surface-variant">
+          <div className="mt-8 pt-6 border-t border-surface-border text-center space-y-2">
+            <p className="text-xs text-on-surface-variant">
               Hubungi administrator jika Anda belum memiliki akun atau
               lupa password.
+            </p>
+            <p className="text-[11px] text-on-surface-variant/80 font-mono">
+              &copy; {new Date().getFullYear()} {brand.vendorName}. All rights reserved.
             </p>
           </div>
 
