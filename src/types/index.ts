@@ -1,6 +1,6 @@
 // Shared TypeScript types and enums
 
-// ---- Status & Judgement ----
+// Status and judgement
 
 export type JudgementLabel = 'GOOD' | 'FAIR' | 'POOR' | 'BAD' | 'NA';
 export type DataStatus = 'DRAFT' | 'SUBMITTED' | 'VALIDATED' | 'REJECTED';
@@ -22,9 +22,7 @@ export const SCORE_TO_JUDGEMENT: Record<number, JudgementLabel> = {
   1: 'BAD',
 };
 
-// ---- Status Colors (from Stitch design) ----
-// Used by StatusBadge component
-
+// Status colors used by status indicators and badges
 export const STATUS_COLORS: Record<JudgementLabel, string> = {
   GOOD: '#22C55E',
   FAIR: '#EAB308',
@@ -40,8 +38,7 @@ export const DATA_STATUS_COLORS: Record<DataStatus, string> = {
   REJECTED: '#EF4444',
 };
 
-// ---- UI Types ----
-
+// UI and table structures
 
 export interface MatrixCell {
   testTypeName: string;
@@ -102,7 +99,7 @@ export interface TestTypeStatus {
   parameters: ParameterResult[];
 }
 
-// ---- API Response Types ----
+// API response types
 
 export interface ApiResponse<T> {
   success: boolean;

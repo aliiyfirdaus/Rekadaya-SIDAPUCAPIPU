@@ -190,60 +190,7 @@ function LoginForm() {
             </button>
           </form>
 
-          {/* Quick Demo Accounts Selection */}
-          <div className="mt-6 pt-5 border-t border-slate-200">
-            <p className="text-xs font-semibold text-slate-500 mb-2.5">
-              Akun Demo (Klik untuk isi cepat):
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('admin@rekadaya.co.id');
-                  setPassword('admin123');
-                }}
-                className="text-left px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] text-slate-700 transition-colors cursor-pointer flex flex-col"
-              >
-                <span className="font-semibold text-slate-900">Admin</span>
-                <span className="text-slate-500 text-[10px]">admin@rekadaya.co.id</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('validator@rekadaya.co.id');
-                  setPassword('validator123');
-                }}
-                className="text-left px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] text-slate-700 transition-colors cursor-pointer flex flex-col"
-              >
-                <span className="font-semibold text-slate-900">QC Validator</span>
-                <span className="text-slate-500 text-[10px]">validator@rekadaya.co.id</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('input@rekadaya.co.id');
-                  setPassword('input123');
-                }}
-                className="text-left px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] text-slate-700 transition-colors cursor-pointer flex flex-col"
-              >
-                <span className="font-semibold text-slate-900">Operator Input</span>
-                <span className="text-slate-500 text-[10px]">input@rekadaya.co.id</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('viewer@rekadaya.co.id');
-                  setPassword('viewer123');
-                }}
-                className="text-left px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] text-slate-700 transition-colors cursor-pointer flex flex-col"
-              >
-                <span className="font-semibold text-slate-900">Viewer</span>
-                <span className="text-slate-500 text-[10px]">viewer@rekadaya.co.id</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-6 text-center">
+          <div className="mt-8 pt-6 border-t border-slate-200 text-center">
             <p className="text-[11px] text-slate-400">
               &copy; {new Date().getFullYear()} {brand.vendorName}. All rights reserved.
             </p>

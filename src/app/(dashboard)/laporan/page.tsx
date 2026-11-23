@@ -682,7 +682,7 @@ export default function LaporanPage() {
         )}
       </div>
 
-      {/* ===== Create Sub-Folder Modal (only used at Level 3+) ===== */}
+      {/* Modal create subfolder */}
       {isFolderModalOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white rounded-lg max-w-md w-full shadow-lg border border-surface-border overflow-hidden animate-fade-in font-sans">
@@ -739,7 +739,7 @@ export default function LaporanPage() {
         </div>
       )}
 
-      {/* ===== Edit Sub-Folder Modal ===== */}
+      {/* Modal edit subfolder */}
       {isEditFolderModalOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white rounded-lg max-w-md w-full shadow-lg border border-surface-border overflow-hidden animate-fade-in font-sans">
@@ -801,7 +801,7 @@ export default function LaporanPage() {
         </div>
       )}
 
-      {/* ===== Upload File Modal ===== */}
+      {/* Modal upload file */}
       {isFileModalOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white rounded-lg max-w-md w-full shadow-lg border border-surface-border overflow-hidden animate-fade-in font-sans">

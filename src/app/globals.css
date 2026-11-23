@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ===== App Design Tokens (from Stitch) ===== */
+/* Design tokens */
 
 :root {
   /* Primary: Rekadaya Blue */
@@ -102,7 +102,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* ===== Base Styles ===== */
+/* Base styles */
 
 body {
   background: var(--surface-background);
@@ -112,7 +112,7 @@ body {
   line-height: 20px;
 }
 
-/* ===== Custom Scrollbar ===== */
+/* Custom scrollbar */
 
 .custom-scrollbar::-webkit-scrollbar {
   height: 6px;
@@ -132,14 +132,14 @@ body {
   background: #CBD5E1;
 }
 
-/* ===== Material Symbols ===== */
+/* Material symbols */
 
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   vertical-align: middle;
 }
 
-/* ===== Animations ===== */
+/* Animations */
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }

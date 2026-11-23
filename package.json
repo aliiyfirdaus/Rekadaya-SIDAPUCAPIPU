@@ -5,7 +5,7 @@
   "author": "PT Rekadaya",
   "repository": {
     "type": "git",
-    "url": "TODO_REKADAYA_REPO_URL"
+    "url": "https://github.com/cattlevya/Rekadaya-SIDAPUCAPIPU.git"
   },
   "license": "UNLICENSED",
   "private": true,
@@ -16,7 +16,7 @@
     "lint": "eslint",
     "seed": "npx tsx src/scripts/seed-clean.ts",
     "seed:clean": "npx tsx src/scripts/seed-clean.ts",
-    "seed:dummy": "node src/scripts/seed-dummy-all-jenis.js",
+    "seed:mechanisms": "npx tsx src/scripts/seed-mechanisms.ts",
     "migrate:rebrand": "npx tsx src/scripts/migrate-db.ts",
     "sync-db": "npx tsx src/scripts/sync-db.ts",
     "typeorm": "npx typeorm-ts-node-commonjs"
@@ -29,7 +29,6 @@
     "oracledb": "^6.7.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "recharts": "^3.9.2",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.21",
     "xlsx": "^0.18.5",

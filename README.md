@@ -109,17 +109,18 @@ docker-compose up -d
 npm run sync-db
 ```
 
-### 4. Seeding Data Master Awal
-Menginisialisasi user administrator dan master data dummy netral:
+### 4. Inisialisasi Database dan Akun Administrator Awal
+Melakukan sinkronisasi skema database dan membuat akun administrator awal:
 ```bash
 npm run seed
+npm run seed:mechanisms
 ```
 
-Kredensial akun default hasil seed:
-- **Admin**: `admin@rekadaya.co.id` (password: `admin123` atau sesuai `SEED_ADMIN_PASSWORD`)
-- **Inputter**: `input@rekadaya.co.id` (password: `input123` / `change_me_input123`)
-- **Validator**: `validator@rekadaya.co.id` (password: `validator123` / `change_me_validator123`)
-- **Viewer**: `viewer@rekadaya.co.id` (password: `viewer123` / `change_me_viewer123`)
+Kredensial akun administrator awal:
+- **Email**: `admin@rekadaya.co.id` (atau sesuai konfigurasi `SEED_ADMIN_EMAIL`)
+- **Password**: Sesuai nilai variabel lingkungan `SEED_ADMIN_PASSWORD` (default: `change_me_admin123`)
+
+Akun pengguna operasional lainnya (QC Validator, Operator Input, Viewer) dapat ditambahkan langsung oleh Administrator melalui menu **Master Data > Kelola Pengguna** di dalam aplikasi.
 
 ### 5. Menjalankan Server Development
 ```bash

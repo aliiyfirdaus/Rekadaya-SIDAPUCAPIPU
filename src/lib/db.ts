@@ -99,7 +99,7 @@ export async function getDb(): Promise<DataSource> {
         ds = AppDataSource;
       } else {
         ds = await AppDataSource.initialize();
-        console.log('✅ TypeORM DataSource initialized (Oracle)');
+        console.log('TypeORM DataSource initialized (Oracle)');
       }
 
       ensureMetadataPatch(ds);
@@ -107,7 +107,7 @@ export async function getDb(): Promise<DataSource> {
       globalForDb.dataSource = ds;
       return ds;
     })().catch((err) => {
-      console.error('❌ TypeORM DataSource initialization failed:', err);
+      console.error('TypeORM DataSource initialization failed:', err);
       globalForDb.initPromise = null;
       globalForDb.dataSource = null;
       throw err;

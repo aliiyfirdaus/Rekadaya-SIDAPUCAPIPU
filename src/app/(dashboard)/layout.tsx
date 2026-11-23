@@ -70,7 +70,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen">
-      {/* ===== Side Navigation Bar ===== */}
+      {/* Sidebar */}
       <aside className="h-screen w-64 fixed left-0 top-0 bg-white border-r border-slate-200 flex flex-col py-6 z-50">
         {/* Logo / Brand Lockup (Clean, direct, anti-slop) */}
         <div className="px-6 mb-7 flex items-center gap-3">
@@ -147,7 +147,7 @@ export default function DashboardLayout({
         </div>
       </aside>
 
-      {/* ===== Main Content Area ===== */}
+      {/* Main content */}
       <div className="ml-64 flex-1 flex flex-col min-h-screen min-w-0 bg-slate-50/60">
         {/* Top Navigation Bar */}
         <header className="sticky top-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 flex justify-between items-center px-6 z-40">

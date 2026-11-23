@@ -1,29 +1,19 @@
 import 'reflect-metadata';
 import { AppDataSource } from '../lib/data-source';
-import {
-  Ubp,
-  UnitPembangkit,
-  JenisAsset,
-  User,
-} from '../entities';
+import { User } from '../entities';
 import { hash } from 'bcryptjs';
 
 /**
- * Clean Seed script for production / fresh setup.
- * Seeds ONLY: UBPs, Unit Pembangkit, default JenisAsset, and default Users.
- * Does NOT seed Test Types, Parameters, Criteria, Damage Mechanisms, Assets, or Test Sessions.
- *
- * Run with: npm run seed:clean
+ * Clean seed script for production and fresh deployments.
+ * Synchronizes schema and provisions a single initial administrator account.
  */
 async function main() {
-  console.log('🌱 Seeding database (Clean Setup)...');
+  console.log('Synchronizing database schema and provisioning initial administrator...');
 
-  // Initialize connection
   if (!AppDataSource.isInitialized) {
     await AppDataSource.initialize();
   }
 
-  console.log('  Preparing database for synchronization (Raw SQL Clean)...');
   const tables = [
     'report_file',
     'report_directory',
@@ -41,132 +31,46 @@ async function main() {
     'siat_user',
   ];
 
-  // 1. Break self-referencing hierarchy in report_directory
   try {
     await AppDataSource.query('UPDATE "report_directory" SET "parent_id" = NULL');
-  } catch (e) {}
+  } catch {}
 
-  // 2. Delete all records from tables in dependency order
   for (const table of tables) {
     try {
       await AppDataSource.query(`DELETE FROM "${table}"`);
-      console.log(`    Deleted all records from ${table}`);
-    } catch (e) {
-      // Ignore if table does not exist yet
-    }
+    } catch {}
   }
 
-  // 3. Drop old siat_user if it exists to avoid conflicts
   try {
     await AppDataSource.query('DROP TABLE "siat_user" CASCADE CONSTRAINTS');
-    console.log('    Dropped old siat_user table');
-  } catch (e) {}
+  } catch {}
 
-  // Synchronize database schema (create/modify tables)
-  console.log('  Synchronizing database schema...');
   await AppDataSource.synchronize();
-  console.log('  ✅ Database schema synchronized');
 
+  // Provision initial administrator account
   const userRepo = AppDataSource.getRepository(User);
-  const ubpRepo = AppDataSource.getRepository(Ubp);
-  const unitRepo = AppDataSource.getRepository(UnitPembangkit);
-  const jenisRepo = AppDataSource.getRepository(JenisAsset);
-
-  // ==============================
-  // 1. USERS
-  // ==============================
   const adminPassword = await hash(process.env.SEED_ADMIN_PASSWORD || 'change_me_admin123', 12);
-  const inputPassword = await hash(process.env.SEED_INPUT_PASSWORD || 'change_me_input123', 12);
-  const viewerPassword = await hash(process.env.SEED_VIEWER_PASSWORD || 'change_me_viewer123', 12);
-  const validatorPassword = await hash(process.env.SEED_VALIDATOR_PASSWORD || 'change_me_validator123', 12);
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@rekadaya.co.id';
 
-  async function upsertUser(email: string, data: Partial<User>) {
-    let user = await userRepo.findOne({ where: { email } });
-    if (!user) {
-      user = userRepo.create({ email, ...data } as User);
-      await userRepo.save(user);
-    }
-    return user;
+  let admin = await userRepo.findOne({ where: { email: adminEmail } });
+  if (!admin) {
+    admin = userRepo.create({
+      name: 'Administrator Rekadaya',
+      email: adminEmail,
+      passwordHash: adminPassword,
+      role: 'ADMIN',
+      allowedUbpIds: null,
+      isActive: true,
+    } as User);
+    await userRepo.save(admin);
   }
 
-  await upsertUser('admin@rekadaya.co.id', {
-    name: 'Administrator Rekadaya',
-    passwordHash: adminPassword,
-    role: 'ADMIN',
-    allowedUbpIds: null,
-  });
-
-  await upsertUser('input@rekadaya.co.id', {
-    name: 'Operator Input',
-    passwordHash: inputPassword,
-    role: 'INPUT',
-    allowedUbpIds: null,
-  });
-
-  await upsertUser('validator@rekadaya.co.id', {
-    name: 'QC Validator',
-    passwordHash: validatorPassword,
-    role: 'QC',
-    allowedUbpIds: null,
-  });
-
-  await upsertUser('viewer@rekadaya.co.id', {
-    name: 'Rekadaya Viewer',
-    passwordHash: viewerPassword,
-    role: 'VIEWER',
-    allowedUbpIds: null,
-  });
-
-  console.log('  ✅ Users seeded (admin@rekadaya.co.id, input@rekadaya.co.id, validator@rekadaya.co.id, viewer@rekadaya.co.id)');
-
-  // ==============================
-  // 2. UBPs & UNIT PEMBANGKIT (Neutral Dummy Plants)
-  // ==============================
-  const unitMappings = [
-    { ubp: 'PLANT ALPHA', units: ['Unit 1 (Steam)', 'Unit 2 (Steam)', 'Unit 3 (Steam)', 'Unit 4 (Steam)'] },
-    { ubp: 'PLANT BETA', units: ['Unit 1 (Gas)', 'Unit 2 (Gas)', 'Unit 3 (Combined Cycle)'] },
-    { ubp: 'PLANT GAMMA', units: ['Block 1 (Combined Cycle)'] },
-    { ubp: 'PLANT DELTA', units: ['Unit 1 (Thermal)', 'Unit 2 (Thermal)'] },
-    { ubp: 'PLANT EPSILON', units: ['Block 1 (Combined Cycle)', 'Block 2 (Combined Cycle)'] },
-    { ubp: 'PLANT ZETA', units: ['Unit 1 (Geothermal)', 'Unit 2 (Geothermal)'] },
-    { ubp: 'PLANT ETA', units: ['Unit 1 (Hydro)', 'Unit 2 (Hydro)', 'Unit 3 (Hydro)'] },
-    { ubp: 'PLANT THETA', units: ['Unit 1 (Diesel)'] },
-    { ubp: 'PLANT IOTA', units: ['Unit 1 (Steam)', 'Unit 2 (Steam)'] },
-    { ubp: 'PLANT KAPPA', units: ['Central Maintenance Workshop'] },
-  ];
-
-  for (const mapping of unitMappings) {
-    let ubpObj = await ubpRepo.findOne({ where: { name: mapping.ubp } });
-    if (!ubpObj) {
-      ubpObj = ubpRepo.create({ name: mapping.ubp });
-      await ubpRepo.save(ubpObj);
-    }
-
-    for (const uName of mapping.units) {
-      let unitObj = await unitRepo.findOne({ where: { name: uName, ubpId: ubpObj.id } });
-      if (!unitObj) {
-        unitObj = unitRepo.create({ name: uName, ubpId: ubpObj.id });
-        await unitRepo.save(unitObj);
-      }
-    }
-  }
-
-  console.log('  ✅ UBPs & Unit Pembangkit seeded');
-
-  console.log('  ✅ Clean Seed complete! (Jenis Asset, Test Types, Assets are completely empty)');
-
-  console.log('');
-  console.log('🎉 Clean Seeding complete!');
-  console.log('📋 Login credentials:');
-  console.log('  Admin:     admin@rekadaya.co.id / [SEED_ADMIN_PASSWORD]');
-  console.log('  Input:     input@rekadaya.co.id / [SEED_INPUT_PASSWORD]');
-  console.log('  Validator: validator@rekadaya.co.id / [SEED_VALIDATOR_PASSWORD]');
-  console.log('  Viewer:    viewer@rekadaya.co.id / [SEED_VIEWER_PASSWORD]');
+  console.log(`Database schema synchronized. Initial admin account provisioned: ${adminEmail}`);
 }
 
 main()
   .catch((e) => {
-    console.error('❌ Clean Seed failed:', e);
+    console.error('Clean seed failed:', e);
     process.exit(1);
   })
   .finally(async () => {

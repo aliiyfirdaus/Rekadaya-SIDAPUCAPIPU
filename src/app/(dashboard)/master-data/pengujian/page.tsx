@@ -76,9 +76,7 @@ export default function CombinedManagePengujianPage() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<'pemetaan' | 'damage-mechanism' | 'import'>('pemetaan');
 
-  // ==========================================
-  // STATE: 1. Pemetaan Tab
-  // ==========================================
+  // Pemetaan tab state
   const [selectedGroup, setSelectedGroup] = useState<EquipmentTypeGroup | null>(null);
   const [selectedTestTypeIds, setSelectedTestTypeIds] = useState<string[]>([]);
   const [selectedInfoFields, setSelectedInfoFields] = useState<any[]>([]);
@@ -119,9 +117,7 @@ export default function CombinedManagePengujianPage() {
     { name: '', unit: '', goodValue: '', fairValue: '', poorValue: '', badValue: '' }
   ]);
 
-  // ==========================================
-  // STATE: 3. Import Tab
-  // ==========================================
+  // Import tab state
   const [importFile, setImportFile] = useState<File | null>(null);
   const [isImporting, setIsImporting] = useState(false);
   const [importMessage, setImportMessage] = useState<string | null>(null);
@@ -134,18 +130,14 @@ export default function CombinedManagePengujianPage() {
     skippedRows: number;
   } | null>(null);
 
-  // ==========================================
-  // STATE: 3.2 Export Tab Filters
-  // ==========================================
+  // Export tab filters state
   const [exportUbpId, setExportUbpId] = useState('ALL');
   const [exportUnitName, setExportUnitName] = useState('ALL');
   const [exportAssetId, setExportAssetId] = useState('ALL');
   const [exportJudgement, setExportJudgement] = useState('ALL');
   const [exportEquipmentType, setExportEquipmentType] = useState('ALL');
 
-  // ==========================================
-  // QUERIES
-  // ==========================================
+  // Queries
   const { data: ubps, isLoading: isUbpsLoading } = useQuery<Ubp[]>({
     queryKey: ['ubp-assets'],
     queryFn: fetchUbpAssets,
@@ -428,9 +420,8 @@ export default function CombinedManagePengujianPage() {
   }, [selectedGroup, jenisAssetList, selectedInfoFields]);
 
   const hasPemetaanChanged = hasTestTypesChanged || hasInfoFieldsChanged;
-  // STATE: 4. Damage Mechanism Tab
-  // ==========================================
-  // STATE: 4. Damage Mechanism Tab
+
+  // Damage mechanism tab state
   const [selectedDmGroup, setSelectedDmGroup] = useState<EquipmentTypeGroup | null>(null);
   const [selectedMechanism, setSelectedMechanism] = useState<string | null>(null);
   const [selectedDmParamIds, setSelectedDmParamIds] = useState<string[]>([]);
@@ -724,9 +715,7 @@ export default function CombinedManagePengujianPage() {
     }
   };
 
-  // ==========================================
-  // MUTATIONS & HANDLERS: 1. Pemetaan Tab
-  // ==========================================
+  // Pemetaan tab mutations and handlers
   const saveMutation = useMutation({
     mutationFn: async (payload: { jenisAssetId: string; testTypeIds: string[]; infoFields?: any[] }) => {
       const res = await fetch('/api/master/ubp-asset/assets/test-types/by-equipment-type', {
@@ -1104,14 +1093,7 @@ export default function CombinedManagePengujianPage() {
     });
   };
 
-  // ==========================================
-  // MUTATIONS & HANDLERS: 2. Kriteria Tab
-  // ==========================================
-
-
-  // ==========================================
-  // MUTATIONS & HANDLERS: 3. Import Tab
-  // ==========================================
+  // Import tab mutations and handlers
   const handleImportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!importFile) return;
@@ -1234,9 +1216,7 @@ export default function CombinedManagePengujianPage() {
         */}
       </div>
 
-      {/* ==========================================
-          TAB CONTENT: 1. Pemetaan Pengujian
-          ========================================== */}
+      {/* Tab: Pemetaan pengujian */}
       {activeTab === 'pemetaan' && (
         <div className="grid grid-cols-12 gap-6 items-stretch animate-fade-in">
           {/* Left Sidebar: Jenis Aset List */}
@@ -1615,9 +1595,7 @@ export default function CombinedManagePengujianPage() {
 
 
 
-      {/* ==========================================
-          TAB CONTENT: 4. Damage Mechanism Mapping
-          ========================================== */}
+      {/* Tab: Damage mechanism mapping */}
       {activeTab === 'damage-mechanism' && (
         <div className="grid grid-cols-12 gap-6 items-stretch animate-fade-in">
           {/* Left Sidebar: Equipment Types List */}
@@ -1979,9 +1957,7 @@ export default function CombinedManagePengujianPage() {
         </div>
       )}
 
-      {/* ==========================================
-          TAB CONTENT: 5. Import Data Real (Excel)
-          ========================================== */}
+      {/* Tab: Import data excel */}
       {activeTab === 'import' && (
         <div className="space-y-6 animate-fade-in">
           {/* Excel Import Guidelines */}

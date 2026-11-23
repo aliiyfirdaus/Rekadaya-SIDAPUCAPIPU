@@ -129,7 +129,7 @@ export async function POST(request: Request) {
 
     // Perform DB Clean Slate and Import in a single transaction
     const importResult = await db.transaction(async (transactionManager) => {
-      console.log('🧹 Purging ALL operational and master-data tables...');
+      console.log('Purging all operational and master-data tables...');
       
       // 1. Delete operational tables
       await transactionManager.createQueryBuilder().delete().from(ReportFile).execute();
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
       await transactionManager.createQueryBuilder().delete().from(Parameter).execute();
       await transactionManager.createQueryBuilder().delete().from(TestType).execute();
       
-      console.log('📦 Discovering and creating TestTypes and Parameters exactly matching the sheet columns...');
+      console.log('Discovering and creating TestTypes and Parameters from sheet columns...');
 
       const testTypeMap = new Map<string, TestType>();
       const parameterMap = new Map<string, Parameter>();
@@ -223,7 +223,7 @@ export async function POST(request: Request) {
         await transactionManager.save(Criteria, criteriaListToSave);
       }
 
-      console.log(`📦 Recreated ${testTypeMap.size} TestTypes and ${parameterMap.size} Parameters.`);
+      console.log(`Recreated ${testTypeMap.size} TestTypes and ${parameterMap.size} Parameters.`);
 
       const ubpCache = new Map<string, Ubp>();
       const unitCache = new Map<string, UnitPembangkit>();
@@ -445,7 +445,7 @@ export async function POST(request: Request) {
         }
       }
 
-      console.log('📂 Re-creating report directories structure...');
+      console.log('Re-creating report directories structure...');
       for (const [ubpName, ubpObj] of ubpCache.entries()) {
         const rootFolder = transactionManager.create(ReportDirectory, {
           name: ubpName,
