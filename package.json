@@ -17,6 +17,7 @@
     "seed": "npx tsx src/scripts/seed-clean.ts",
     "seed:clean": "npx tsx src/scripts/seed-clean.ts",
     "seed:dummy": "node src/scripts/seed-dummy-all-jenis.js",
+    "migrate:rebrand": "npx tsx src/scripts/migrate-db.ts",
     "sync-db": "npx tsx src/scripts/sync-db.ts",
     "typeorm": "npx typeorm-ts-node-commonjs"
   },
