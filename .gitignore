@@ -36,3 +36,8 @@ diagrams/
 
 # uploads
 public/uploads/
+
+# local draft documents & logs
+*.pdf
+*.log
+
