@@ -116,10 +116,10 @@ npm run seed
 ```
 
 Kredensial akun default hasil seed:
-- **Admin**: `admin@TODO_REKADAYA_DOMAIN` (password sesuai `SEED_ADMIN_PASSWORD`)
-- **Inputter**: `input@TODO_REKADAYA_DOMAIN` (password: `change_me_input123`)
-- **Validator**: `validator@TODO_REKADAYA_DOMAIN` (password: `change_me_validator123`)
-- **Viewer**: `viewer@TODO_REKADAYA_DOMAIN` (password: `change_me_viewer123`)
+- **Admin**: `admin@rekadaya.co.id` (password: `admin123` atau sesuai `SEED_ADMIN_PASSWORD`)
+- **Inputter**: `input@rekadaya.co.id` (password: `input123` / `change_me_input123`)
+- **Validator**: `validator@rekadaya.co.id` (password: `validator123` / `change_me_validator123`)
+- **Viewer**: `viewer@rekadaya.co.id` (password: `viewer123` / `change_me_viewer123`)
 
 ### 5. Menjalankan Server Development
 ```bash

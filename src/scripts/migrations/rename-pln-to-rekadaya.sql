@@ -11,9 +11,9 @@
 SET ECHO ON;
 SET FEEDBACK ON;
 
--- 1. Update Domain Email Pengguna Sistem dari @pln.co.id menjadi @TODO_REKADAYA_DOMAIN
+-- 1. Update Domain Email Pengguna Sistem dari @pln.co.id menjadi @rekadaya.co.id
 UPDATE "app_user"
-SET "email" = REPLACE("email", '@pln.co.id', '@TODO_REKADAYA_DOMAIN')
+SET "email" = REPLACE("email", '@pln.co.id', '@rekadaya.co.id')
 WHERE "email" LIKE '%@pln.co.id%';
 
 -- Bersihkan nama personal bawaan jika ada

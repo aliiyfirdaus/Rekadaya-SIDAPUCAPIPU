@@ -13,7 +13,7 @@ async function runMigration() {
   await queryRunner.startTransaction();
 
   try {
-    const domain = process.env.TODO_REKADAYA_DOMAIN || 'TODO_REKADAYA_DOMAIN';
+    const domain = process.env.REKADAYA_DOMAIN || 'rekadaya.co.id';
     console.log(`  📧 Memperbarui domain email pengguna menjadi @${domain}...`);
     await queryRunner.query(`
       UPDATE "app_user"

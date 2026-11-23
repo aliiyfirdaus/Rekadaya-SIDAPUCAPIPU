@@ -22,7 +22,7 @@ Rilis mayor pertama produk milik **PT Rekadaya** yang telah ditransformasikan se
 - **Identitas Teknis (`package.json`)**: Nama paket diubah menjadi `rekadaya-asset-assessment-system`, lisensi ditetapkan sebagai `UNLICENSED`, status `private: true`, dan author `PT Rekadaya`.
 - **Infrastruktur Docker (`docker-compose.yml`)**: Nama container dan volume diubah menggunakan penamaan standar `rekadaya-oracle-db` dan `rekadaya-db-data`.
 - **Data Seed & Master Data (`src/scripts/seed-clean.ts`)**: Seluruh nama lokasi dan pembangkit listrik riil digantikan dengan data dummy netral (*Plant Alpha, Plant Beta, Unit 1, Unit 2, dst.*).
-- **Akun Pengguna Default**: Email pengguna diubah dari domain lama ke format `@TODO_REKADAYA_DOMAIN`, password admin dibaca dari variabel `SEED_ADMIN_PASSWORD`, dan nama pengguna nyata dihapus.
+- **Akun Pengguna Default**: Email pengguna diubah dari domain lama ke domain resmi `@rekadaya.co.id`, password admin dibaca dari variabel `SEED_ADMIN_PASSWORD`, dan nama pengguna nyata dihapus.
 - **Template & Metadata Ekspor Excel**: Metadata berkas (Author, Company, Title) kini membaca secara dinamis dari konfigurasi brand.
 - **Kunci Session Storage**: `siat_input_form_state` diperbarui menjadi `rekadaya_input_form_state`.
 - **Koreksi Bahasa**: Memperbaiki penulisan tipografi "Assesment" menjadi "Assessment" pada seluruh teks antarmuka dan dokumentasi.

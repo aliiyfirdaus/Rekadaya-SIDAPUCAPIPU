@@ -534,7 +534,7 @@ export default function UserManagementPage() {
                   <input
                     type="email"
                     required
-                    placeholder="operator@TODO_REKADAYA_DOMAIN"
+                    placeholder="operator@rekadaya.co.id"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-surface-container-low border border-surface-border rounded-lg py-2 px-3 text-xs focus:ring-1 focus:ring-primary focus:border-primary outline-none focus:bg-white transition-all font-medium"

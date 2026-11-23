@@ -128,7 +128,7 @@ function LoginForm() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@TODO_REKADAYA_DOMAIN"
+                  placeholder="admin@rekadaya.co.id"
                   required
                   autoComplete="email"
                   className="w-full pl-10 pr-4 py-3 bg-white border-2 border-outline-variant rounded-lg text-sm focus:border-primary focus:ring-0 transition-colors"

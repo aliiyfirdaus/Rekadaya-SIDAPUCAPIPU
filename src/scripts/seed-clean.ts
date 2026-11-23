@@ -89,35 +89,35 @@ async function main() {
     return user;
   }
 
-  await upsertUser('admin@TODO_REKADAYA_DOMAIN', {
+  await upsertUser('admin@rekadaya.co.id', {
     name: 'Administrator Rekadaya',
     passwordHash: adminPassword,
     role: 'ADMIN',
     allowedUbpIds: null,
   });
 
-  await upsertUser('input@TODO_REKADAYA_DOMAIN', {
+  await upsertUser('input@rekadaya.co.id', {
     name: 'Operator Input',
     passwordHash: inputPassword,
     role: 'INPUT',
     allowedUbpIds: null,
   });
 
-  await upsertUser('validator@TODO_REKADAYA_DOMAIN', {
+  await upsertUser('validator@rekadaya.co.id', {
     name: 'QC Validator',
     passwordHash: validatorPassword,
     role: 'QC',
     allowedUbpIds: null,
   });
 
-  await upsertUser('viewer@TODO_REKADAYA_DOMAIN', {
+  await upsertUser('viewer@rekadaya.co.id', {
     name: 'Rekadaya Viewer',
     passwordHash: viewerPassword,
     role: 'VIEWER',
     allowedUbpIds: null,
   });
 
-  console.log('  ✅ Users seeded (admin@TODO_REKADAYA_DOMAIN, input@TODO_REKADAYA_DOMAIN, validator@TODO_REKADAYA_DOMAIN, viewer@TODO_REKADAYA_DOMAIN)');
+  console.log('  ✅ Users seeded (admin@rekadaya.co.id, input@rekadaya.co.id, validator@rekadaya.co.id, viewer@rekadaya.co.id)');
 
   // ==============================
   // 2. UBPs & UNIT PEMBANGKIT (Neutral Dummy Plants)
@@ -158,10 +158,10 @@ async function main() {
   console.log('');
   console.log('🎉 Clean Seeding complete!');
   console.log('📋 Login credentials:');
-  console.log('  Admin:     admin@TODO_REKADAYA_DOMAIN / [SEED_ADMIN_PASSWORD]');
-  console.log('  Input:     input@TODO_REKADAYA_DOMAIN / [SEED_INPUT_PASSWORD]');
-  console.log('  Validator: validator@TODO_REKADAYA_DOMAIN / [SEED_VALIDATOR_PASSWORD]');
-  console.log('  Viewer:    viewer@TODO_REKADAYA_DOMAIN / [SEED_VIEWER_PASSWORD]');
+  console.log('  Admin:     admin@rekadaya.co.id / [SEED_ADMIN_PASSWORD]');
+  console.log('  Input:     input@rekadaya.co.id / [SEED_INPUT_PASSWORD]');
+  console.log('  Validator: validator@rekadaya.co.id / [SEED_VALIDATOR_PASSWORD]');
+  console.log('  Viewer:    viewer@rekadaya.co.id / [SEED_VIEWER_PASSWORD]');
 }
 
 main()
