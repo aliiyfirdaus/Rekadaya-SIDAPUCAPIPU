@@ -1,89 +1,165 @@
-# Sistem Digitalisasi Assesment Peralatan Utama Pembangkit Listrik
-PT PLN Indonesia Power – Unit Bisnis Pemeliharaan
+# Rekadaya Asset Assessment System
+**PT Rekadaya**
 
-## Deskripsi
-Sistem Digitalisasi Assesment Peralatan Utama Pembangkit Listrik adalah platform berbasis web untuk reporting, trending, dan visualisasi hasil assessment peralatan utama pembangkit listrik di lingkungan PT PLN Indonesia Power Unit Bisnis Pemeliharaan.
+Platform enterprise web untuk digitalisasi, pelaporan, trending analysis, dan visualisasi hasil assessment kondisi peralatan utama pembangkit listrik (transformator, generator, turbin, boiler, dan peralatan pendukung lainnya).
+
+Sistem ini dirancang siap pakai untuk kebutuhan B2B (*white-label ready*), di mana setiap klien Rekadaya dapat menyesuaikan identitas brand (nama perusahaan, logo, warna tema, dan kop laporan) secara terpusat tanpa mengubah kode sumber aplikasi.
+
+---
+
+## Fitur Utama
+
+- **Multi-Equipment Condition Assessment**: Manajemen assessment kondisi berbagai jenis peralatan pembangkit listrik dengan standarisasi parameter uji.
+- **Automated Health Scoring**: Kalkulasi otomatis skor dan judgement kondisi kesehatan peralatan berdasarkan metode evaluasi terstandarisasi.
+- **Trending & Historical Analytics**: Visualisasi histori pengujian untuk menganalisis tren degradasi peralatan dari waktu ke waktu.
+- **Role-Based Access Control (RBAC)**: Pemisahan peran yang ketat (Administrator, Operator Input, QC Validator, Viewer).
+- **Master Data & Dynamic Testing Engine**: Konfigurasi dinamis unit pembangkit, aset, jenis pengujian, parameter uji, kriteria evaluasi, dan damage mechanisms.
+- **Standardized Master Database Export**: Ekspor komprehensif data hasil pengujian terverifikasi ke dalam format berkas Excel berstandar industri dengan format penamaan otomatis.
+- **Audit Trail & System Logging**: Pencatatan riwayat aktivitas penting pengguna untuk kepatuhan dan akuntabilitas.
+- **Centralized White-Label Architecture**: Kustomisasi identitas vendor dan klien hanya melalui variabel lingkungan (*environment variables*).
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router, React 19)
+- **Bahasa**: TypeScript 5
+- **Database & ORM**: Oracle Database (XE / 19c / 21c) dengan TypeORM
+- **Autentikasi & Otorisasi**: NextAuth.js (JWT Session Strategy) & RBAC
+- **Styling**: Tailwind CSS 4 dengan Design Tokens CSS Variables
+- **Spreadsheet Engine**: SheetJS & xlsx-js-style
+- **Visualisasi & Charts**: Recharts
+
+---
 
 ## Prasyarat Sistem
-Sebelum memulai instalasi, pastikan lingkungan pengembangan telah memenuhi persyaratan berikut:
-1. **Runtime & Package Manager**:
-   - Node.js versi 18.x atau lebih tinggi (disarankan versi 20.x LTS)
-   - npm versi 9.x atau lebih tinggi
-2. **Database**:
-   - Oracle Database (versi 19c atau 21c)
-   - Oracle Instant Client (diperlukan jika berjalan di Windows/macOS tanpa Docker)
-3. **Containerization (Opsional untuk Development)**:
-   - Docker & Docker Compose (untuk menjalankan container database Oracle XE secara lokal)
+
+Sebelum memulai instalasi, pastikan lingkungan server memenuhi persyaratan berikut:
+1. **Node.js**: Versi 20.x LTS (minimal 18.x) dan npm versi 9.x atau lebih tinggi.
+2. **Oracle Database**: Oracle Database 19c, 21c, atau Oracle XE.
+3. **Oracle Instant Client**: Diperlukan jika server aplikasi berjalan di luar container Docker.
+4. **Docker & Docker Compose** *(Opsional untuk development)*: Untuk menjalankan database Oracle XE secara lokal.
+
+---
 
 ## Konfigurasi Lingkungan (Environment Variables)
+
 Salin berkas template konfigurasi `.env.example` menjadi `.env` di root direktori proyek:
+
 ```bash
 cp .env.example .env
 ```
-Sesuaikan nilai variabel berikut di dalam berkas `.env`:
-- `ORACLE_HOST`: Alamat host database Oracle (misal: localhost)
-- `ORACLE_PORT`: Port database (default: 1521)
-- `ORACLE_SID` atau `ORACLE_SERVICE_NAME`: Service Name database Oracle (default: XEPDB1)
-- `ORACLE_USER`: Username database (default: db_admin)
-- `ORACLE_PASSWORD`: Password database
-- `NEXTAUTH_URL`: URL host aplikasi (misal: http://localhost:3000)
-- `NEXTAUTH_SECRET`: Kunci rahasia untuk otentikasi session
 
-## Langkah Instalasi
+Sesuaikan nilai-nilai berikut di dalam berkas `.env`:
 
-1. **Instalasi Dependensi**:
-   Unduh paket Node.js yang diperlukan:
-   ```bash
-   npm install
-   ```
+```env
+# Koneksi Oracle Database
+ORACLE_HOST=localhost
+ORACLE_PORT=1521
+ORACLE_SERVICE_NAME=XEPDB1
+ORACLE_SID=XEPDB1
+ORACLE_USER=db_admin
+ORACLE_PASSWORD=db_secret_2024
 
-2. **Menjalankan Database (Development)**:
-   Jika menggunakan Docker untuk database lokal, jalankan container Oracle XE:
-   ```bash
-   docker-compose up -d
-   ```
+# NextAuth
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="change-this-secret-in-production"
 
-3. **Sinkronisasi Schema Database**:
-   Jalankan script untuk sinkronisasi schema database dengan entitas ORM:
-   ```bash
-   npx tsx src/scripts/sync-db.ts
-   ```
+# Seed Admin Password
+SEED_ADMIN_PASSWORD=change_me_admin123
+```
 
-4. **Seeding Data Awal**:
-   Jalankan script seed untuk memasukkan data awal master dan user administrator default:
-   ```bash
-   npm run seed
-   ```
+---
 
-5. **Seeding Data Damage Mechanisms**:
-   Jalankan script seed tambahan untuk inisialisasi damage mechanisms pada parameter:
-   ```bash
-   npx tsx src/scripts/seed-mechanisms.ts
-   ```
+## Konfigurasi White-Label & Kustomisasi Brand
 
-## Menjalankan Aplikasi
+Branding aplikasi dikelola secara terpusat melalui `src/config/brand.ts`. Anda dapat mengkustomisasi tampilan untuk setiap instalasi klien melalui variabel `NEXT_PUBLIC_*`:
 
-### Mode Pengembangan (Development)
-Menjalankan server Next.js lokal dengan fitur hot-reload:
+| Variabel Lingkungan | Nilai Default | Keterangan |
+|---|---|---|
+| `NEXT_PUBLIC_VENDOR_NAME` | `PT Rekadaya` | Nama vendor pemilik platform |
+| `NEXT_PUBLIC_PRODUCT_NAME` | `Rekadaya Asset Assessment System` | Nama produk / sistem |
+| `NEXT_PUBLIC_PRODUCT_TAGLINE` | `Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik` | Tagline produk |
+| `NEXT_PUBLIC_LOGO_PATH` | `/brand/logo.svg` | Path berkas logo vendor di folder `public/` |
+| `NEXT_PUBLIC_FAVICON_PATH` | `/brand/favicon.ico` | Path berkas favicon di folder `public/` |
+| `NEXT_PUBLIC_PRIMARY_COLOR` | `TODO_REKADAYA_PRIMARY_COLOR` | Kode warna tema utama |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | `TODO_REKADAYA_SUPPORT_EMAIL` | Email kontak bantuan teknis |
+| `NEXT_PUBLIC_WEBSITE_URL` | `TODO_REKADAYA_WEBSITE` | Alamat website resmi vendor |
+| `NEXT_PUBLIC_CLIENT_NAME` | `""` *(kosong)* | Nama klien pembeli (mode white-label) |
+| `NEXT_PUBLIC_CLIENT_LOGO_PATH` | `""` *(kosong)* | Path logo klien (mode white-label) |
+
+*Panduan lengkap kustomisasi per klien dapat dilihat pada berkas [docs/WHITE-LABEL.md](docs/WHITE-LABEL.md).*
+
+---
+
+## Langkah Instalasi & Menjalankan Aplikasi
+
+### 1. Instalasi Dependensi
+```bash
+npm install
+```
+
+### 2. Menjalankan Database Lokal (Development via Docker)
+```bash
+docker-compose up -d
+```
+
+### 3. Sinkronisasi Skema Database
+```bash
+npm run sync-db
+```
+
+### 4. Seeding Data Master Awal
+Menginisialisasi user administrator dan master data dummy netral:
+```bash
+npm run seed
+```
+
+Kredensial akun default hasil seed:
+- **Admin**: `admin@TODO_REKADAYA_DOMAIN` (password sesuai `SEED_ADMIN_PASSWORD`)
+- **Inputter**: `input@TODO_REKADAYA_DOMAIN` (password: `change_me_input123`)
+- **Validator**: `validator@TODO_REKADAYA_DOMAIN` (password: `change_me_validator123`)
+- **Viewer**: `viewer@TODO_REKADAYA_DOMAIN` (password: `change_me_viewer123`)
+
+### 5. Menjalankan Server Development
 ```bash
 npm run dev
 ```
-Aplikasi dapat diakses melalui browser pada alamat http://localhost:3000.
+Akses aplikasi melalui browser di `http://localhost:3000`.
 
-### Mode Produksi (Production Build & Start)
-1. Lakukan kompilasi kode dan optimasi produksi:
-   ```bash
-   npm run build
-   ```
-2. Jalankan aplikasi hasil kompilasi:
-   ```bash
-   npm run start
-   ```
+### 6. Build Produksi
+```bash
+npm run build
+npm start
+```
+
+---
 
 ## Struktur Direktori Utama
-- `src/app`: Kontroler routing halaman dan endpoint API Next.js (App Router)
-- `src/components`: Komponen UI modular
-- `src/entities`: Definisi skema dan entitas TypeORM untuk Oracle Database
-- `src/lib`: Modul eksternal seperti auth helper, konfigurasi db client, dan scoring logic
-- `src/scripts`: Skrip migrasi data, seeding database, dan pemeliharaan skema
-- `public`: Aset statis seperti gambar, dokumen, dan logo instansi
+
+```
+├── public/                 # Aset statis publik
+│   └── brand/              # Aset logo dan favicon produk Rekadaya
+├── src/
+│   ├── app/                # Route handler & halaman Next.js (App Router)
+│   │   ├── (auth)/         # Halaman autentikasi (login)
+│   │   ├── (dashboard)/    # Halaman modul operasional dashboard & master data
+│   │   └── api/            # REST API endpoints
+│   ├── components/         # Komponen UI modular
+│   ├── config/             # Konfigurasi terpusat (brand & white-label)
+│   ├── entities/           # Definisi entitas TypeORM untuk skema Oracle
+│   ├── lib/                # Database connection, auth session, logic skoring
+│   ├── scripts/            # Skrip sinkronisasi, migrasi, dan seeding DB
+│   │   └── migrations/     # Skrip migrasi database (mis. rename-pln-to-rekadaya.sql)
+│   └── types/              # Deklarasi tipe TypeScript bersama
+├── docs/                   # Dokumentasi teknis & deployment
+├── docker-compose.yml      # Definisi container Oracle Database untuk dev
+└── INSTALLATION.md         # Panduan deployment server produksi
+```
+
+---
+
+## Hak Cipta & Lisensi
+
+Hak Cipta &copy; PT Rekadaya. Seluruh hak cipta dilindungi undang-undang.
+Penggunaan, modifikasi, dan pendistribusian source code ini diatur secara eksklusif oleh PT Rekadaya.
