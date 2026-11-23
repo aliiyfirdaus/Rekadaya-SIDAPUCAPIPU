@@ -73,22 +73,22 @@ export default function DashboardLayout({
       {/* ===== Side Navigation Bar ===== */}
       <aside className="h-screen w-64 fixed left-0 top-0 bg-surface-container border-r border-surface-border flex flex-col py-6 z-50">
         {/* Logo / Brand */}
-        <div className="px-6 mb-8 flex flex-col items-center text-center gap-1.5">
-          <div className="bg-white px-3 py-2 rounded-lg border border-surface-border shadow-xs w-full flex items-center justify-center">
+        <div className="px-5 mb-6 flex flex-col items-center text-center gap-2">
+          <div className="bg-white px-3 py-2.5 rounded-xl border border-surface-border shadow-xs w-full flex items-center justify-center">
             <img
               src={brand.clientLogoPath || brand.logoPath}
               alt={brand.clientName || brand.vendorName}
-              className="h-9 w-auto max-w-full object-contain"
+              className="h-10 w-auto max-w-full object-contain"
             />
           </div>
-          {brand.clientName && (
-            <p className="text-xs font-bold text-on-surface truncate max-w-full px-1">{brand.clientName}</p>
-          )}
-          {brand.poweredBy && (
-            <p className="text-[10px] font-mono text-on-surface-variant/80">
-              {brand.clientName ? `Powered by ${brand.vendorName}` : brand.vendorName}
-            </p>
-          )}
+          <div className="flex flex-col items-center">
+            <span className="text-base font-extrabold tracking-wide text-primary">
+              {brand.productName}
+            </span>
+            <span className="text-[10px] text-on-surface-variant font-medium">
+              {brand.clientName ? `for ${brand.clientName}` : `Produk ${brand.vendorName}`}
+            </span>
+          </div>
         </div>
 
         {/* Navigation */}

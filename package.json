@@ -1,7 +1,7 @@
 {
-  "name": "rekadaya-asset-assessment-system",
+  "name": "sidapu",
   "version": "1.0.0",
-  "description": "Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik - PT Rekadaya",
+  "description": "SIDAPU - Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik (PT Rekadaya)",
   "author": "PT Rekadaya",
   "repository": {
     "type": "git",

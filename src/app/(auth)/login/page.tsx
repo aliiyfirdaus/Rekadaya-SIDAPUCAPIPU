@@ -50,9 +50,9 @@ function LoginForm() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#FFDE00]/10 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative z-10">
-          <div className="inline-block bg-white/95 px-5 py-3 rounded-2xl shadow-md border border-white/20 backdrop-blur-xs">
+          <div className="inline-block bg-white px-5 py-3 rounded-2xl shadow-md border border-white/20 backdrop-blur-xs">
             <div className="flex items-center gap-3">
-              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-9 w-auto object-contain" />
+              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-10 w-auto object-contain" />
               {brand.clientName && (
                 <div className="border-l border-surface-border pl-3 text-xs font-bold text-on-surface">
                   {brand.clientName}
@@ -62,14 +62,20 @@ function LoginForm() {
           </div>
         </div>
         <div className="relative z-10 my-auto">
-          <h2 className="text-4xl lg:text-[50px] font-extrabold text-white leading-[1.12] tracking-tight max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs font-semibold mb-4 backdrop-blur-xs">
+            <span>Produk Resmi PT Rekadaya</span>
+          </div>
+          <h1 className="text-5xl lg:text-6xl font-extrabold text-white leading-none tracking-tight">
             {brand.productName}
-          </h2>
-          <p className="text-sky-100/90 text-sm lg:text-base max-w-lg mt-6 leading-relaxed font-normal">
+          </h1>
+          <h2 className="text-xl lg:text-2xl font-bold text-[#FFDE00] leading-snug max-w-lg mt-3 drop-shadow-sm">
             {brand.productTagline}
+          </h2>
+          <p className="text-sky-100/90 text-sm lg:text-base max-w-lg mt-5 leading-relaxed font-normal">
+            Platform reporting, trending analysis, dan visualisasi hasil assessment kondisi peralatan utama pembangkit listrik oleh {brand.vendorName}.
           </p>
           <div className="mt-8 pt-4 border-t border-white/20 text-xs text-sky-100/80 font-mono">
-            {brand.clientName && brand.poweredBy ? `${brand.clientName} • Powered by ${brand.vendorName}` : brand.vendorName}
+            {brand.clientName && brand.poweredBy ? `${brand.clientName} • Powered by ${brand.vendorName}` : `${brand.productName} — Solusi Digitalisasi dari ${brand.vendorName}`}
           </div>
         </div>
 
@@ -80,14 +86,15 @@ function LoginForm() {
       <div className="flex-1 flex items-center justify-center p-8 bg-surface-background">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
-          <div className="lg:hidden flex flex-col items-center justify-center mb-10 gap-2">
-            <div className="bg-white p-3 rounded-lg shadow-sm border border-surface-border flex items-center gap-3">
-              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-10 w-auto object-contain" />
+          <div className="lg:hidden flex flex-col items-center justify-center mb-8 gap-2">
+            <div className="bg-white p-3 rounded-xl shadow-sm border border-surface-border flex items-center gap-3">
+              <img src={brand.clientLogoPath || brand.logoPath} alt={brand.clientName || brand.vendorName} className="h-11 w-auto object-contain" />
               {brand.clientName && <span className="font-bold text-sm text-on-surface">{brand.clientName}</span>}
             </div>
-            {brand.clientName && brand.poweredBy && (
-              <span className="text-[10px] text-on-surface-variant font-mono">Powered by {brand.vendorName}</span>
-            )}
+            <div className="text-center mt-1">
+              <h1 className="text-2xl font-extrabold text-primary">{brand.productName}</h1>
+              <p className="text-xs text-on-surface-variant font-medium">Salah satu produk dari {brand.vendorName}</p>
+            </div>
           </div>
 
           <div className="mb-8">

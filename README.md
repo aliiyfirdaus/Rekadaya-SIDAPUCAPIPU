@@ -1,7 +1,7 @@
-# Rekadaya Asset Assessment System
+# SIDAPU (Sistem Digitalisasi Assessment Peralatan Utama)
 **PT Rekadaya**
 
-Platform enterprise web untuk digitalisasi, pelaporan, trending analysis, dan visualisasi hasil assessment kondisi peralatan utama pembangkit listrik (transformator, generator, turbin, boiler, dan peralatan pendukung lainnya).
+**SIDAPU** adalah platform enterprise web untuk digitalisasi, pelaporan, trending analysis, dan visualisasi hasil assessment kondisi peralatan utama pembangkit listrik (transformator, generator, turbin, boiler, dan peralatan pendukung lainnya), yang dikembangkan sebagai salah satu lini produk unggulan dari **PT Rekadaya**.
 
 Sistem ini dirancang siap pakai untuk kebutuhan B2B (*white-label ready*), di mana setiap klien Rekadaya dapat menyesuaikan identitas brand (nama perusahaan, logo, warna tema, dan kop laporan) secara terpusat tanpa mengubah kode sumber aplikasi.
 
@@ -78,9 +78,9 @@ Branding aplikasi dikelola secara terpusat melalui `src/config/brand.ts`. Anda d
 | Variabel Lingkungan | Nilai Default | Keterangan |
 |---|---|---|
 | `NEXT_PUBLIC_VENDOR_NAME` | `PT Rekadaya` | Nama vendor pemilik platform |
-| `NEXT_PUBLIC_PRODUCT_NAME` | `Rekadaya Asset Assessment System` | Nama produk / sistem |
+| `NEXT_PUBLIC_PRODUCT_NAME` | `SIDAPU` | Nama produk sistem (SIDAPU) |
 | `NEXT_PUBLIC_PRODUCT_TAGLINE` | `Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik` | Tagline produk |
-| `NEXT_PUBLIC_LOGO_PATH` | `/brand/logo.svg` | Path berkas logo vendor di folder `public/` |
+| `NEXT_PUBLIC_LOGO_PATH` | `/brand/logo.png` | Path berkas logo vendor resmi di folder `public/` |
 | `NEXT_PUBLIC_FAVICON_PATH` | `/brand/favicon.ico` | Path berkas favicon di folder `public/` |
 | `NEXT_PUBLIC_PRIMARY_COLOR` | `TODO_REKADAYA_PRIMARY_COLOR` | Kode warna tema utama |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | `TODO_REKADAYA_SUPPORT_EMAIL` | Email kontak bantuan teknis |

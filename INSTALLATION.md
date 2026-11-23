@@ -1,7 +1,7 @@
-# Panduan Instalasi Server — Rekadaya Asset Assessment System
-**PT Rekadaya**
+# Panduan Instalasi Server — SIDAPU
+**Sistem Digitalisasi Assessment Peralatan Utama — PT Rekadaya**
 
-Dokumen ini memuat prosedur resmi instalasi dan deployment aplikasi Rekadaya Asset Assessment System pada lingkungan server produksi (Windows Server atau Linux).
+Dokumen ini memuat prosedur resmi instalasi dan deployment aplikasi SIDAPU pada lingkungan server produksi (Windows Server atau Linux).
 
 ---
 
@@ -124,7 +124,7 @@ Untuk memastikan aplikasi terus berjalan di latar belakang dan otomatis restart 
 
 ```cmd
 npm install -g pm2
-pm2 start npm --name "rekadaya-aas" -- start
+pm2 start npm --name "sidapu" -- start
 pm2 save
 pm2 startup
 ```
@@ -133,9 +133,9 @@ pm2 startup
 
 ```cmd
 pm2 status                  :: Melihat status service
-pm2 logs rekadaya-aas       :: Melihat log aktivitas
-pm2 restart rekadaya-aas    :: Restart service setelah pembaruan
-pm2 stop rekadaya-aas       :: Menghentikan service sementara
+pm2 logs sidapu             :: Melihat log aktivitas
+pm2 restart sidapu          :: Restart service setelah pembaruan
+pm2 stop sidapu             :: Menghentikan service sementara
 ```
 
 ---

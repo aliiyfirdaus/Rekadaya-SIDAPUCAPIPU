@@ -1,5 +1,5 @@
 # Panduan Kustomisasi White-Label (B2B Multi-Client)
-**Rekadaya Asset Assessment System — PT Rekadaya**
+**SIDAPU — PT Rekadaya**
 
 Dokumen ini memuat panduan lengkap bagi teknisi deployment PT Rekadaya untuk menyiapkan instalasi mandiri bagi setiap klien B2B pembeli produk tanpa perlu memodifikasi kode sumber (*zero-code branding*).
 
@@ -48,7 +48,7 @@ Buka file `.env` di root direktori instalasi dan sesuaikan blok White-Label:
 ```env
 # Identitas Vendor Rekadaya
 NEXT_PUBLIC_VENDOR_NAME="PT Rekadaya"
-NEXT_PUBLIC_PRODUCT_NAME="Rekadaya Asset Assessment System"
+NEXT_PUBLIC_PRODUCT_NAME="SIDAPU"
 NEXT_PUBLIC_PRODUCT_TAGLINE="Sistem Digitalisasi Assessment Peralatan Utama Pembangkit Listrik"
 NEXT_PUBLIC_SUPPORT_EMAIL="support@rekadaya.co.id"
 NEXT_PUBLIC_WEBSITE_URL="https://www.rekadaya.co.id"
@@ -66,7 +66,7 @@ Setelah mengubah variabel `NEXT_PUBLIC_*`, lakukan build ulang aplikasi Next.js 
 
 ```bash
 npm run build
-pm2 restart rekadaya-aas
+pm2 restart sidapu
 ```
 
 ---
