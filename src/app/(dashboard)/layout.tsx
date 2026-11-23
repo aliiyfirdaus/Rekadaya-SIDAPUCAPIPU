@@ -71,28 +71,26 @@ export default function DashboardLayout({
   return (
     <div className="flex min-h-screen">
       {/* ===== Side Navigation Bar ===== */}
-      <aside className="h-screen w-64 fixed left-0 top-0 bg-surface-container border-r border-surface-border flex flex-col py-6 z-50">
-        {/* Logo / Brand */}
-        <div className="px-5 mb-6 flex flex-col items-center text-center gap-2">
-          <div className="bg-white px-3 py-2.5 rounded-xl border border-surface-border shadow-xs w-full flex items-center justify-center">
-            <img
-              src={brand.clientLogoPath || brand.logoPath}
-              alt={brand.clientName || brand.vendorName}
-              className="h-10 w-auto max-w-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="text-base font-extrabold tracking-wide text-primary">
+      <aside className="h-screen w-64 fixed left-0 top-0 bg-white border-r border-slate-200 flex flex-col py-6 z-50">
+        {/* Logo / Brand Lockup (Clean, direct, anti-slop) */}
+        <div className="px-6 mb-7 flex items-center gap-3">
+          <img
+            src={brand.clientLogoPath || brand.logoPath}
+            alt={brand.clientName || brand.vendorName}
+            className="h-10 w-auto max-w-[130px] object-contain shrink-0"
+          />
+          <div className="flex flex-col min-w-0">
+            <span className="text-base font-extrabold tracking-tight text-slate-900 leading-none">
               {brand.productName}
             </span>
-            <span className="text-[10px] text-on-surface-variant font-medium">
-              {brand.clientName ? `for ${brand.clientName}` : `Produk ${brand.vendorName}`}
+            <span className="text-[11px] text-slate-500 font-medium mt-1 truncate">
+              {brand.clientName ? `for ${brand.clientName}` : brand.vendorName}
             </span>
           </div>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 px-3">
+        <nav className="flex-1 space-y-1 px-3 overflow-y-auto">
           {filteredNavItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -102,14 +100,14 @@ export default function DashboardLayout({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-all duration-200 ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-150 ${
                   isActive
-                    ? 'bg-primary-container text-on-primary-container font-semibold shadow-sm'
-                    : 'text-on-surface-variant hover:bg-surface-container-high active:scale-95'
+                    ? 'bg-primary/10 text-primary font-semibold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
                 }`}
               >
                 <span
-                  className="material-symbols-outlined"
+                  className="material-symbols-outlined text-xl"
                   style={
                     isActive
                       ? { fontVariationSettings: "'FILL' 1" }
@@ -118,43 +116,43 @@ export default function DashboardLayout({
                 >
                   {item.icon}
                 </span>
-                <span className="text-sm">{item.label}</span>
+                <span className="truncate">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
         {/* User Profile */}
-        <div className="px-6 pt-6 border-t border-surface-border mt-auto space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm">
+        <div className="px-4 pt-4 border-t border-slate-200 mt-auto space-y-2">
+          <div className="flex items-center gap-3 px-2 py-1.5">
+            <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
               {userInitials}
             </div>
-            <div className="overflow-hidden flex-1">
-              <p className="text-sm font-bold text-on-surface truncate">
+            <div className="overflow-hidden flex-1 min-w-0">
+              <p className="text-xs font-bold text-slate-900 truncate">
                 {userName}
               </p>
-              <p className="text-xs font-mono text-on-surface-variant truncate">
+              <p className="text-[11px] text-slate-500 font-medium truncate">
                 {userRole === 'QC' ? 'Validator' : userRole === 'INPUT' ? 'Inputter' : userRole === 'ADMIN' ? 'Admin' : 'Viewer'}
               </p>
             </div>
           </div>
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-error transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-lg">logout</span>
+            <span className="material-symbols-outlined text-base">logout</span>
             Keluar
           </button>
         </div>
       </aside>
 
       {/* ===== Main Content Area ===== */}
-      <div className="ml-64 flex-1 flex flex-col min-h-screen min-w-0">
+      <div className="ml-64 flex-1 flex flex-col min-h-screen min-w-0 bg-slate-50/60">
         {/* Top Navigation Bar */}
-        <header className="sticky top-0 h-16 bg-surface border-b border-surface-border flex justify-between items-center px-6 z-40">
+        <header className="sticky top-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 flex justify-between items-center px-6 z-40">
           <div className="flex items-center gap-8">
-            <h2 className="text-2xl font-semibold text-primary truncate max-w-[300px]">
+            <h2 className="text-xl font-bold text-slate-900 truncate max-w-[300px]">
               {getPageTitle(pathname)}
             </h2>
           </div>
@@ -162,7 +160,7 @@ export default function DashboardLayout({
             {userRole === 'INPUT' && pathname !== '/input' && pathname !== '/laporan' && (
               <Link
                 href="/input"
-                className="bg-primary text-on-primary px-4 py-2 rounded-md font-bold text-sm flex items-center gap-2 active:scale-95 transition-transform hover:brightness-110"
+                className="bg-primary hover:bg-[#0A3669] text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
               >
                 <span className="material-symbols-outlined text-lg">add</span>
                 Input Baru
@@ -177,15 +175,15 @@ export default function DashboardLayout({
             children
           ) : (
             <div className="flex items-center justify-center min-h-[50vh]">
-              <div className="bg-white rounded-xl border border-surface-border p-10 shadow-sm text-center flex flex-col items-center justify-center max-w-sm">
-                <div className="h-16 w-16 rounded-full bg-status-bad/15 text-status-bad flex items-center justify-center mb-4">
+              <div className="bg-white rounded-2xl border border-slate-200 p-10 shadow-xs text-center flex flex-col items-center justify-center max-w-sm">
+                <div className="h-16 w-16 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
                   <span className="material-symbols-outlined text-3xl select-none">gavel</span>
                 </div>
-                <h3 className="text-base font-bold text-on-surface mb-2">Akses Terbatas</h3>
-                <p className="text-xs text-on-surface-variant mb-6 leading-relaxed">
+                <h3 className="text-base font-bold text-slate-900 mb-2">Akses Terbatas</h3>
+                <p className="text-xs text-slate-500 mb-6 leading-relaxed">
                   Peran Anda ({userRole === 'QC' ? 'Validator' : userRole === 'INPUT' ? 'Inputter' : userRole === 'ADMIN' ? 'Admin' : 'Viewer'}) tidak memiliki izin untuk mengakses halaman ini.
                 </p>
-                <Link href="/dashboard" className="px-5 py-2.5 bg-primary text-white rounded-lg text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition-all">
+                <Link href="/dashboard" className="px-5 py-2.5 bg-primary text-white rounded-xl text-xs font-semibold shadow-xs hover:bg-[#0A3669] transition-all">
                   Kembali ke Dashboard
                 </Link>
               </div>
@@ -194,10 +192,10 @@ export default function DashboardLayout({
         </main>
 
         {/* Footer */}
-        <footer className="py-4 px-6 border-t border-surface-border text-xs text-on-surface-variant flex flex-col sm:flex-row justify-between items-center gap-2 mt-auto bg-surface">
+        <footer className="py-4 px-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2 mt-auto bg-white">
           <span>&copy; {new Date().getFullYear()} {brand.vendorName}. All rights reserved.</span>
           {brand.clientName && brand.poweredBy && (
-            <span className="font-mono text-[11px]">Powered by {brand.vendorName}</span>
+            <span className="text-[11px] text-slate-400 font-medium">Powered by {brand.vendorName}</span>
           )}
         </footer>
       </div>

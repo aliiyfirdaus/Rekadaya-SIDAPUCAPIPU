@@ -108,8 +108,8 @@ export function FilterSelect({
   );
 
   const buttonClass = variant === 'inline'
-    ? `bg-transparent border-none font-mono text-xs font-bold focus:ring-0 p-0 cursor-pointer text-on-surface inline-flex items-center gap-1 ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${buttonClassName}`
-    : `w-full bg-white border border-surface-border rounded-lg text-xs py-1.5 px-3 flex items-center justify-between shadow-sm cursor-pointer hover:bg-surface-container-low transition-all text-left min-h-[32px] focus:ring-1 focus:ring-primary focus:outline-none ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${buttonClassName}`;
+    ? `bg-transparent border-none text-xs font-semibold focus:ring-0 p-0 cursor-pointer text-slate-800 inline-flex items-center gap-1.5 ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:text-primary'} ${buttonClassName}`
+    : `w-full bg-white border border-slate-200 rounded-xl text-xs py-2 px-3 flex items-center justify-between shadow-xs cursor-pointer hover:bg-slate-50 transition-all text-left min-h-[36px] focus:ring-2 focus:ring-primary/20 focus:outline-hidden ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${buttonClassName}`;
 
   return (
     <div ref={containerRef} className={`relative ${variant === 'inline' ? 'inline-block' : ''} ${className}`}>
@@ -121,26 +121,26 @@ export function FilterSelect({
         className={buttonClass}
       >
         <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
-        <span className="material-symbols-outlined text-sm text-outline select-none ml-0.5">
+        <span className="material-symbols-outlined text-sm text-slate-400 select-none ml-0.5">
           {isOpen ? 'expand_less' : 'expand_more'}
         </span>
       </button>
 
       {/* Dropdown List */}
       {isOpen && (
-        <div className={`absolute z-50 bg-white border border-surface-border rounded-lg shadow-xl ${placement === 'top' ? 'bottom-full mb-1' : 'mt-1'} max-h-60 text-xs py-1 flex flex-col ${variant === 'inline' ? 'left-0 w-56' : 'left-0 right-0 w-full min-w-[200px]'}`}>
+        <div className={`absolute z-50 bg-white border border-slate-200 rounded-xl shadow-lg ${placement === 'top' ? 'bottom-full mb-1' : 'mt-1.5'} max-h-60 text-xs py-1.5 flex flex-col ${variant === 'inline' ? 'left-0 w-60' : 'left-0 right-0 w-full min-w-[200px]'}`}>
           {/* Search input field */}
-          <div className="p-1.5 border-b border-surface-border sticky top-0 bg-white z-10" onClick={(e) => e.stopPropagation()}>
+          <div className="p-2 border-b border-slate-100 sticky top-0 bg-white z-10" onClick={(e) => e.stopPropagation()}>
             <div className="relative">
               <input
                 type="text"
                 placeholder="Cari..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-surface-container-low border border-surface-border rounded-md text-xs py-1 px-7 pr-6 focus:ring-1 focus:ring-primary focus:border-primary focus:outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs py-1.5 pl-7 pr-6 focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-hidden"
                 autoFocus
               />
-              <span className="material-symbols-outlined text-outline absolute left-2 top-1/2 -translate-y-1/2 text-xs select-none">
+              <span className="material-symbols-outlined text-slate-400 absolute left-2 top-1/2 -translate-y-1/2 text-xs select-none">
                 search
               </span>
               {searchQuery && (

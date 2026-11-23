@@ -3,57 +3,53 @@
 /* ===== App Design Tokens (from Stitch) ===== */
 
 :root {
-  /* Primary */
-  --primary: #0096D2;
-  --primary-container: #e0f2fe;
-  --primary-fixed: #e0f2fe;
-  --primary-fixed-dim: #bae6fd;
+  /* Primary: Rekadaya Blue */
+  --primary: #0D4386;
+  --primary-container: #EEF4FB;
+  --primary-fixed: #D9E6F6;
+  --primary-fixed-dim: #B3CDEC;
   --on-primary: #ffffff;
-  --on-primary-container: #0369a1;
-  --on-primary-fixed: #002e47;
+  --on-primary-container: #0A3669;
+  --on-primary-fixed: #061F3C;
 
-  /* Secondary */
-  --secondary: #7c5800;
-  --secondary-container: #ffbb16;
-  --secondary-fixed: #ffdea6;
-  --on-secondary: #ffffff;
-  --on-secondary-container: #6c4d00;
+  /* Accent: Rekadaya Gold */
+  --secondary: #EBA228;
+  --secondary-container: #FFF7E6;
+  --secondary-fixed: #FDEBC4;
+  --on-secondary: #0B2447;
+  --on-secondary-container: #9E680E;
 
-  /* Tertiary */
-  --tertiary: #511b00;
-  --tertiary-container: #752a00;
-
-  /* Surface */
-  --surface: #f9f9ff;
+  /* Neutral Surface */
+  --surface: #ffffff;
   --surface-background: #F8FAFC;
-  --surface-container: #e7eeff;
-  --surface-container-low: #f0f3ff;
-  --surface-container-high: #dee8ff;
-  --surface-container-highest: #d8e3fb;
+  --surface-container: #F1F5F9;
+  --surface-container-low: #F8FAFC;
+  --surface-container-high: #E2E8F0;
+  --surface-container-highest: #CBD5E1;
   --surface-container-lowest: #ffffff;
   --surface-border: #E2E8F0;
-  --surface-dim: #cfdaf2;
+  --surface-dim: #E2E8F0;
 
-  /* On-Surface */
-  --on-surface: #111c2d;
-  --on-surface-variant: #434652;
-  --on-background: #111c2d;
+  /* Text Typography */
+  --on-surface: #0B2447;
+  --on-surface-variant: #4B5B73;
+  --on-background: #0B2447;
 
   /* Outline */
-  --outline: #747783;
-  --outline-variant: #c4c6d3;
+  --outline: #64748B;
+  --outline-variant: #E2E8F0;
 
   /* Status Colors */
-  --status-good: #22C55E;
-  --status-fair: #EAB308;
-  --status-poor: #F97316;
-  --status-bad: #EF4444;
-  --status-draft: #94A3B8;
-  --status-submitted: #3B82F6;
+  --status-good: #0F6B43;
+  --status-fair: #8A5A00;
+  --status-poor: #C2410C;
+  --status-bad: #B42318;
+  --status-draft: #64748B;
+  --status-submitted: #0D4386;
 
   /* Error */
-  --error: #ba1a1a;
-  --error-container: #ffdad6;
+  --error: #B42318;
+  --error-container: #FDEBEB;
 }
 
 @theme inline {

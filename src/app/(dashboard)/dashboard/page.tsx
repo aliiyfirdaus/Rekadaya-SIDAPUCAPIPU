@@ -265,10 +265,10 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-4 bg-surface-container-low px-4 py-2 rounded-md border border-surface-border w-fit">
+      <div className="flex flex-wrap items-center gap-4 bg-white px-5 py-3 rounded-2xl border border-slate-200/80 shadow-xs w-fit">
         {/* UBP Filter */}
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs tracking-wider text-on-surface-variant">UBP:</span>
+          <span className="text-xs font-semibold text-slate-500">UBP:</span>
           <FilterSelect 
             value={ubpId}
             onChange={setUbpId}
@@ -278,11 +278,11 @@ export default function DashboardPage() {
           />
         </div>
 
-        <div className="h-4 w-px bg-surface-border" />
+        <div className="h-4 w-px bg-slate-200" />
 
         {/* Unit Pembangkit Filter */}
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs tracking-wider text-on-surface-variant">Unit Pembangkit:</span>
+          <span className="text-xs font-semibold text-slate-500">Unit:</span>
           <FilterSelect 
             value={unitId}
             onChange={setUnitId}
@@ -293,11 +293,11 @@ export default function DashboardPage() {
           />
         </div>
 
-        <div className="h-4 w-px bg-surface-border" />
+        <div className="h-4 w-px bg-slate-200" />
 
         {/* Jenis Asset Filter */}
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs tracking-wider text-on-surface-variant">Jenis Asset:</span>
+          <span className="text-xs font-semibold text-slate-500">Jenis:</span>
           <FilterSelect 
             value={equipmentType}
             onChange={setEquipmentType}
@@ -308,23 +308,23 @@ export default function DashboardPage() {
           />
         </div>
 
-        <div className="h-4 w-px bg-surface-border" />
+        <div className="h-4 w-px bg-slate-200" />
 
         {/* Tahun Filter */}
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs tracking-wider text-on-surface-variant">Tahun:</span>
+          <span className="text-xs font-semibold text-slate-500">Tahun:</span>
           <FilterSelect 
             value={year}
             onChange={setYear}
             options={(summary?.availableYears || []).map((y: string) => ({ value: y, label: y }))}
-            placeholder="Semua Tahun (All)"
+            placeholder="Semua Tahun"
             variant="inline"
           />
         </div>
       </div>
 
       {/* KPI Cards Row */}
-      <section className="grid grid-cols-1 md:grid-cols-6 gap-4">
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
         <KpiCard
           label="Total Aset"
           value={isLoading ? '...' : summary?.totalAssets ?? 0}
@@ -338,25 +338,25 @@ export default function DashboardPage() {
           variant="default"
         />
         <KpiCard
-          label="Kondisi Good"
+          label="Good"
           value={isLoading ? '...' : summary?.goodCount ?? 0}
           icon="check_circle"
           variant="good"
         />
         <KpiCard
-          label="Kondisi Fair"
+          label="Fair"
           value={isLoading ? '...' : summary?.fairCount ?? 0}
           icon="info"
           variant="fair"
         />
         <KpiCard
-          label="Kondisi Poor"
+          label="Poor"
           value={isLoading ? '...' : summary?.poorCount ?? 0}
           icon="warning"
           variant="poor"
         />
         <KpiCard
-          label="Kondisi Bad"
+          label="Bad"
           value={isLoading ? '...' : summary?.badCount ?? 0}
           icon="cancel"
           variant="bad"
@@ -364,19 +364,19 @@ export default function DashboardPage() {
       </section>
 
       {/* Assessment Matrix Table */}
-      <section className="bg-white rounded-lg border border-surface-border shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-surface-border flex justify-between items-center">
+      <section className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200/80 flex justify-between items-center">
           <div>
-            <h3 className="text-xl font-semibold text-on-surface">
+            <h3 className="text-lg font-bold text-slate-900">
               Kondisi Asset per Unit x Jenis Pengujian
             </h3>
-            <p className="text-sm text-on-surface-variant mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Ringkasan status pengujian asset terbaru per unit pembangkit.
             </p>
           </div>
           <button 
             onClick={handleExport}
-            className="border border-primary text-primary hover:bg-primary-container/10 p-2 rounded-lg font-bold text-sm flex items-center justify-center transition-all active:scale-95 shadow-2xs hover:shadow-xs cursor-pointer"
+            className="border border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary p-2 rounded-xl font-bold text-sm flex items-center justify-center transition-all active:scale-95 shadow-2xs hover:shadow-xs cursor-pointer"
             title="Export Excel"
           >
             <span className="material-symbols-outlined text-lg">download</span>
@@ -389,25 +389,25 @@ export default function DashboardPage() {
               <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
             </div>
           ) : !matrix?.rows || matrix.rows.length === 0 ? (
-            <div className="text-center py-20 text-on-surface-variant font-medium">
+            <div className="text-center py-20 text-slate-500 font-medium text-sm">
               Tidak ada data pengukuran tervalidasi pada filter yang dipilih.
             </div>
           ) : (
             <table className="w-full text-left border-separate border-spacing-0">
               <thead>
-                <tr className="bg-surface-container-low h-14">
-                  <th className="px-4 py-1.5 h-14 font-mono text-xs leading-tight tracking-wider font-medium text-on-surface-variant uppercase sticky left-0 bg-surface-container-low z-20 border-r border-b border-surface-border min-w-[200px] max-w-[200px] w-[200px] align-middle box-border">
+                <tr className="bg-slate-50/80 h-12">
+                  <th className="px-4 py-2 font-semibold text-xs leading-tight tracking-wider text-slate-600 uppercase sticky left-0 bg-slate-50/95 z-20 border-r border-b border-slate-200 min-w-[200px] max-w-[200px] w-[200px] align-middle box-border">
                     Unit Pembangkit
                   </th>
                   <th
                     style={{ left: '200px' }}
-                    className="px-4 py-1.5 h-14 font-mono text-xs leading-tight tracking-wider font-medium text-on-surface-variant uppercase text-center min-w-[150px] max-w-[150px] w-[150px] sticky bg-surface-container-low z-20 border-r border-b border-surface-border align-middle box-border"
+                    className="px-4 py-2 font-semibold text-xs leading-tight tracking-wider text-slate-600 uppercase text-center min-w-[150px] max-w-[150px] w-[150px] sticky bg-slate-50/95 z-20 border-r border-b border-slate-200 align-middle box-border"
                   >
                     Nama Asset
                   </th>
                   <th
                     style={{ left: '350px' }}
-                    className="px-4 py-1.5 h-14 font-mono text-xs leading-tight tracking-wider font-medium text-on-surface-variant uppercase text-center min-w-[80px] max-w-[80px] w-[80px] sticky bg-surface-container-low z-20 border-r border-b border-surface-border align-middle box-border"
+                    className="px-4 py-2 font-semibold text-xs leading-tight tracking-wider text-slate-600 uppercase text-center min-w-[80px] max-w-[80px] w-[80px] sticky bg-slate-50/95 z-20 border-r border-b border-slate-200 align-middle box-border"
                   >
                     Tahun Uji
                   </th>
@@ -415,13 +415,13 @@ export default function DashboardPage() {
                     <th
                       key={h}
                       title={h}
-                      className="px-2 py-1.5 h-14 font-mono text-[10px] leading-[1.15] tracking-tight font-bold text-on-surface-variant uppercase text-center min-w-[120px] max-w-[160px] whitespace-normal break-words cursor-help hover:text-primary transition-colors border-r border-b border-surface-border align-middle box-border"
+                      className="px-2 py-2 text-[11px] leading-[1.2] tracking-tight font-semibold text-slate-600 uppercase text-center min-w-[120px] max-w-[160px] whitespace-normal break-words cursor-help hover:text-primary transition-colors border-r border-b border-slate-200 align-middle box-border"
                     >
                       {h}
                     </th>
                   ))}
-                  <th className="px-2 py-1.5 h-14 font-mono text-xs leading-tight tracking-wider font-medium text-on-surface-variant uppercase text-center w-[60px] border-b border-surface-border align-middle box-border">
-                    Action
+                  <th className="px-2 py-2 font-semibold text-xs leading-tight tracking-wider text-slate-600 uppercase text-center w-[60px] border-b border-slate-200 align-middle box-border">
+                    Aksi
                   </th>
                 </tr>
               </thead>
@@ -430,42 +430,42 @@ export default function DashboardPage() {
                   <tr
                     key={row.sessionId || row.assetId}
                     onClick={() => handleRowClick(row.assetId, row.sessionId)}
-                    className={`h-12 hover:bg-surface-container-low transition-colors group cursor-pointer ${
-                      idx % 2 === 1 ? 'bg-surface-background' : ''
+                    className={`h-12 hover:bg-slate-50/80 transition-colors group cursor-pointer ${
+                      idx % 2 === 1 ? 'bg-slate-50/40' : 'bg-white'
                     }`}
                   >
                     <td
-                      className={`px-4 py-1 h-12 text-[12px] font-bold sticky left-0 z-10 border-r border-b border-surface-border min-w-[200px] max-w-[200px] w-[200px] align-middle box-border ${
+                      className={`px-4 py-1.5 h-12 text-[12px] font-bold sticky left-0 z-10 border-r border-b border-slate-200 min-w-[200px] max-w-[200px] w-[200px] align-middle box-border ${
                         idx % 2 === 1
-                          ? 'bg-surface-background group-hover:bg-surface-container-low'
-                          : 'bg-white group-hover:bg-surface-container-low'
+                          ? 'bg-slate-50/40 group-hover:bg-slate-50'
+                          : 'bg-white group-hover:bg-slate-50'
                       }`}
                     >
                       <div className="flex flex-col justify-center leading-tight">
-                        <span className="truncate max-w-[160px] block text-[12px] font-bold text-on-surface" title={row.unitName}>
+                        <span className="truncate max-w-[160px] block text-xs font-bold text-slate-900" title={row.unitName}>
                           {row.unitName}
                         </span>
-                        <span className="truncate max-w-[160px] block text-[9px] font-mono text-on-surface-variant font-normal uppercase mt-0.5" title={row.ubpName || '—'}>
+                        <span className="truncate max-w-[160px] block text-[10px] text-slate-500 font-medium uppercase mt-0.5" title={row.ubpName || '—'}>
                           {row.ubpName || '—'}
                         </span>
                       </div>
                     </td>
                     <td
                       style={{ left: '200px' }}
-                      className={`px-4 py-1 h-12 text-center text-[12px] text-on-surface border-r border-b border-surface-border font-medium sticky z-10 min-w-[150px] max-w-[150px] w-[150px] truncate align-middle box-border ${
+                      className={`px-4 py-1.5 h-12 text-center text-xs text-slate-800 border-r border-b border-slate-200 font-medium sticky z-10 min-w-[150px] max-w-[150px] w-[150px] truncate align-middle box-border ${
                         idx % 2 === 1
-                          ? 'bg-surface-background group-hover:bg-surface-container-low'
-                          : 'bg-white group-hover:bg-surface-container-low'
+                          ? 'bg-slate-50/40 group-hover:bg-slate-50'
+                          : 'bg-white group-hover:bg-slate-50'
                       }`}
                     >
                       {row.assetName || '—'}
                     </td>
                     <td
                       style={{ left: '350px' }}
-                      className={`px-4 py-1 h-12 text-center text-[12px] text-on-surface-variant border-r border-b border-surface-border font-mono sticky z-10 min-w-[80px] max-w-[80px] w-[80px] align-middle box-border ${
+                      className={`px-4 py-1.5 h-12 text-center text-xs text-slate-600 border-r border-b border-slate-200 font-medium sticky z-10 min-w-[80px] max-w-[80px] w-[80px] align-middle box-border ${
                         idx % 2 === 1
-                          ? 'bg-surface-background group-hover:bg-surface-container-low'
-                          : 'bg-white group-hover:bg-surface-container-low'
+                          ? 'bg-slate-50/40 group-hover:bg-slate-50'
+                          : 'bg-white group-hover:bg-slate-50'
                       }`}
                     >
                       {row.testYear || '—'}
@@ -473,13 +473,13 @@ export default function DashboardPage() {
                     {matrix.testTypeHeaders.map((header: string) => {
                       const cell = row.cells.find((c) => c.testTypeName === header);
                       return (
-                        <td key={header} className="px-1 py-1 h-12 text-center border-r border-b border-surface-border min-w-[120px] max-w-[160px] align-middle box-border">
+                        <td key={header} className="px-1 py-1 h-12 text-center border-r border-b border-slate-200 min-w-[120px] max-w-[160px] align-middle box-border">
                           <StatusBadge judgement={cell?.judgement || 'NA'} size="sm" iconOnly />
                         </td>
                       );
                     })}
-                    <td className="px-2 py-1 h-12 text-center border-b border-surface-border align-middle box-border">
-                      <span className="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-sm">
+                    <td className="px-2 py-1 h-12 text-center border-b border-slate-200 align-middle box-border">
+                      <span className="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-sm">
                         chevron_right
                       </span>
                     </td>
@@ -491,16 +491,16 @@ export default function DashboardPage() {
         </div>
 
         {!isLoading && matrix?.rows && (
-          <div className="px-6 py-3 border-t border-surface-border flex justify-between items-center bg-surface-container-low">
-            <span className="font-mono text-xs text-on-surface-variant">
-              Showing {totalRows > 0 ? (matrixPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(totalRows, matrixPage * PAGE_SIZE)} of {totalRows} Records
+          <div className="px-6 py-3 border-t border-slate-200 flex justify-between items-center bg-slate-50/50">
+            <span className="text-xs text-slate-500 font-medium">
+              Menampilkan {totalRows > 0 ? (matrixPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(totalRows, matrixPage * PAGE_SIZE)} dari {totalRows} Data
             </span>
             {totalPages > 1 && (
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={(e) => { e.stopPropagation(); setMatrixPage((p) => Math.max(1, p - 1)); }}
                   disabled={matrixPage <= 1}
-                  className="px-3 py-1.5 rounded-md border border-surface-border bg-white text-xs font-semibold text-on-surface hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
                 >
                   Sebelumnya
                 </button>
@@ -508,10 +508,10 @@ export default function DashboardPage() {
                   <button
                     key={pNum}
                     onClick={(e) => { e.stopPropagation(); setMatrixPage(pNum); }}
-                    className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       pNum === matrixPage
                         ? 'bg-primary text-white border border-primary'
-                        : 'border border-surface-border bg-white text-on-surface hover:bg-surface-container'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {pNum}
@@ -520,7 +520,7 @@ export default function DashboardPage() {
                 <button
                   onClick={(e) => { e.stopPropagation(); setMatrixPage((p) => Math.min(totalPages, p + 1)); }}
                   disabled={matrixPage >= totalPages}
-                  className="px-3 py-1.5 rounded-md border border-surface-border bg-white text-xs font-semibold text-on-surface hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
                 >
                   Berikutnya
                 </button>
@@ -534,14 +534,14 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Dynamic Damage Mechanism Summary Table (Left Column, 2/3 Width) */}
         <div className="lg:col-span-2">
-          <section className="bg-white rounded-lg border border-surface-border shadow-sm overflow-hidden h-full flex flex-col justify-between">
+          <section className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden h-full flex flex-col justify-between">
             <div>
-              <div className="px-5 py-3 border-b border-surface-border flex justify-between items-center">
+              <div className="px-5 py-4 border-b border-slate-200/80 flex justify-between items-center">
                 <div>
-                  <h3 className="text-base font-semibold text-on-surface">
+                  <h3 className="text-base font-bold text-slate-900">
                     Rekap Indikasi Kerusakan per Mekanisme (Damage Mechanism)
                   </h3>
-                  <p className="text-xs text-on-surface-variant mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Mekanisme kegagalan trafo yang terdeteksi berdasarkan kriteria penilaian terendah per jenis uji.
                   </p>
                 </div>
@@ -550,17 +550,17 @@ export default function DashboardPage() {
               <div className="overflow-x-auto custom-scrollbar">
                 <table className="w-full text-left border-separate border-spacing-0">
                   <thead>
-                    <tr className="bg-surface-container-low h-10">
-                      <th className="px-3 py-2 font-mono text-[10px] tracking-wider font-semibold text-on-surface-variant uppercase border-b border-r border-surface-border w-[50px] text-center align-middle">
+                    <tr className="bg-slate-50/80 h-10">
+                      <th className="px-3 py-2 text-xs font-semibold text-slate-600 uppercase tracking-wider border-b border-r border-slate-200 w-[50px] text-center align-middle">
                         No
                       </th>
-                      <th className="px-3 py-2 font-mono text-[10px] tracking-wider font-semibold text-on-surface-variant uppercase border-b border-r border-surface-border min-w-[180px] align-middle">
+                      <th className="px-3 py-2 text-xs font-semibold text-slate-600 uppercase tracking-wider border-b border-r border-slate-200 min-w-[180px] align-middle">
                         Mekanisme Kerusakan
                       </th>
-                      <th className="px-3 py-2 font-mono text-[10px] tracking-wider font-semibold text-on-surface-variant uppercase border-b border-r border-surface-border text-center w-[120px] align-middle">
+                      <th className="px-3 py-2 text-xs font-semibold text-slate-600 uppercase tracking-wider border-b border-r border-slate-200 text-center w-[120px] align-middle">
                         Temuan
                       </th>
-                      <th className="px-3 py-2 font-mono text-[10px] tracking-wider font-semibold text-on-surface-variant uppercase border-b border-surface-border align-middle">
+                      <th className="px-3 py-2 text-xs font-semibold text-slate-600 uppercase tracking-wider border-b border-slate-200 align-middle">
                         Unit dengan Temuan
                       </th>
                     </tr>
@@ -569,14 +569,14 @@ export default function DashboardPage() {
                     {displayedDms.map((dm: any, idx: number) => (
                       <tr 
                         key={dm.name} 
-                        className={`h-11 hover:bg-surface-container-low transition-colors ${
-                          idx % 2 === 1 ? 'bg-surface-background' : 'bg-white'
+                        className={`h-11 hover:bg-slate-50/80 transition-colors ${
+                          idx % 2 === 1 ? 'bg-slate-50/40' : 'bg-white'
                         }`}
                       >
-                        <td className="px-3 py-1.5 text-center font-mono text-[11px] text-on-surface-variant border-b border-r border-surface-border align-middle">
+                        <td className="px-3 py-1.5 text-center text-xs text-slate-500 font-medium border-b border-r border-slate-200 align-middle">
                           {idx + 1}
                         </td>
-                        <td className="px-3 py-1.5 text-[11px] font-bold text-on-surface border-b border-r border-surface-border align-middle">
+                        <td className="px-3 py-1.5 text-xs font-bold text-slate-900 border-b border-r border-slate-200 align-middle">
                           {dm.name}
                         </td>
                         <td className="px-3 py-1.5 text-center border-b border-r border-surface-border align-middle">
@@ -654,28 +654,28 @@ export default function DashboardPage() {
 
         {/* Laporan Terbaru Diunggah Card (Right Column, 1/3 Width) */}
         <div className="lg:col-span-1">
-          <section className="bg-white rounded-lg border border-surface-border shadow-sm overflow-hidden h-full flex flex-col justify-between">
+          <section className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden h-full flex flex-col justify-between">
             <div className="flex flex-col h-full justify-between">
-              <div className="px-4 py-3 border-b border-surface-border flex items-center gap-2 shrink-0">
-                <span className="material-symbols-outlined text-primary text-lg select-none">notifications</span>
+              <div className="px-5 py-4 border-b border-slate-200/80 flex items-center gap-2 shrink-0">
+                <span className="material-symbols-outlined text-primary text-xl select-none">notifications</span>
                 <div>
-                  <h3 className="text-sm font-semibold text-on-surface">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Laporan Baru Diunggah
                   </h3>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">
+                  <p className="text-[11px] text-slate-500 mt-0.5">
                     Berkas dokumen yang baru ditambahkan ke sistem.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 overflow-y-auto flex-1 custom-scrollbar min-h-[220px]">
+              <div className="p-3.5 overflow-y-auto flex-1 custom-scrollbar min-h-[220px]">
                 {isLoading ? (
                   <div className="flex items-center justify-center py-10">
                     <div className="w-5 h-5 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
                   </div>
                 ) : !summary?.recentReports || summary.recentReports.length === 0 ? (
-                  <div className="text-center py-10 text-on-surface-variant/60 text-[11px] font-medium flex flex-col items-center justify-center gap-1.5 h-full">
-                    <span className="material-symbols-outlined text-2xl text-on-surface-variant/30 select-none">folder_open</span>
+                  <div className="text-center py-10 text-slate-400 text-xs font-medium flex flex-col items-center justify-center gap-1.5 h-full">
+                    <span className="material-symbols-outlined text-2xl text-slate-300 select-none">folder_open</span>
                     Belum ada laporan yang diunggah.
                   </div>
                 ) : (
@@ -684,7 +684,7 @@ export default function DashboardPage() {
                       const isPdf = report.name.toLowerCase().endsWith('.pdf');
                       const isExcel = report.name.toLowerCase().endsWith('.xlsx') || report.name.toLowerCase().endsWith('.xls');
                       const fileIcon = isPdf ? 'picture_as_pdf' : isExcel ? 'table_view' : 'description';
-                      const iconColor = isPdf ? 'text-red-500' : isExcel ? 'text-green-600' : 'text-blue-500';
+                      const iconColor = isPdf ? 'text-rose-500' : isExcel ? 'text-emerald-600' : 'text-blue-500';
 
                       // Format date (e.g. 14 Jul 2026)
                       const dateStr = report.createdAt 
@@ -701,19 +701,19 @@ export default function DashboardPage() {
                         : '—';
 
                       return (
-                        <div key={report.id} className="flex items-center gap-2.5 p-2 bg-surface-container-lowest hover:bg-surface-container-low border border-surface-border/50 rounded-lg transition-all group">
+                        <div key={report.id} className="flex items-center gap-2.5 p-2.5 bg-slate-50/70 hover:bg-slate-100/80 border border-slate-100 rounded-xl transition-all group">
                           <span className={`material-symbols-outlined text-lg shrink-0 ${iconColor} select-none`}>
                             {fileIcon}
                           </span>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1.5">
                               <span
-                                className="block text-[11px] font-bold text-on-surface truncate flex-1 pr-1"
+                                className="block text-xs font-bold text-slate-900 truncate flex-1 pr-1"
                                 title={report.name}
                               >
                                 {report.name}
                               </span>
-                              <span className="text-[9px] font-mono text-outline shrink-0 mr-1">
+                              <span className="text-[10px] text-slate-400 font-medium shrink-0 mr-1">
                                 {sizeStr}
                               </span>
                               <div className="flex items-center gap-1 shrink-0">
@@ -721,10 +721,10 @@ export default function DashboardPage() {
                                   href={`/api/reports/files/${report.id}/download?inline=true`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-1 hover:bg-surface-container rounded text-on-surface-variant flex items-center justify-center transition-all"
+                                  className="p-1 hover:bg-slate-200 rounded-lg text-slate-500 hover:text-slate-900 flex items-center justify-center transition-all"
                                   title="Lihat Berkas"
                                 >
-                                  <span className="material-symbols-outlined text-[12px] font-bold">visibility</span>
+                                  <span className="material-symbols-outlined text-[13px] font-bold">visibility</span>
                                 </a>
                                 <a
                                   href={`/api/reports/files/${report.id}/download`}
