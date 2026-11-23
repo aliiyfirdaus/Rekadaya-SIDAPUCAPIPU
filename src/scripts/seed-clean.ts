@@ -75,10 +75,10 @@ async function main() {
   // ==============================
   // 1. USERS
   // ==============================
-  const adminPassword = await hash('admin123', 12);
-  const inputPassword = await hash('input123', 12);
-  const viewerPassword = await hash('viewer123', 12);
-  const validatorPassword = await hash('validator123', 12);
+  const adminPassword = await hash(process.env.SEED_ADMIN_PASSWORD || 'change_me_admin123', 12);
+  const inputPassword = await hash(process.env.SEED_INPUT_PASSWORD || 'change_me_input123', 12);
+  const viewerPassword = await hash(process.env.SEED_VIEWER_PASSWORD || 'change_me_viewer123', 12);
+  const validatorPassword = await hash(process.env.SEED_VALIDATOR_PASSWORD || 'change_me_validator123', 12);
 
   async function upsertUser(email: string, data: Partial<User>) {
     let user = await userRepo.findOne({ where: { email } });
@@ -89,77 +89,50 @@ async function main() {
     return user;
   }
 
-  await upsertUser('admin@pln.co.id', {
-    name: 'Admin Utama',
+  await upsertUser('admin@TODO_REKADAYA_DOMAIN', {
+    name: 'Administrator Rekadaya',
     passwordHash: adminPassword,
     role: 'ADMIN',
     allowedUbpIds: null,
   });
 
-  await upsertUser('input@pln.co.id', {
+  await upsertUser('input@TODO_REKADAYA_DOMAIN', {
     name: 'Operator Input',
     passwordHash: inputPassword,
     role: 'INPUT',
     allowedUbpIds: null,
   });
 
-  await upsertUser('validator@pln.co.id', {
+  await upsertUser('validator@TODO_REKADAYA_DOMAIN', {
     name: 'QC Validator',
     passwordHash: validatorPassword,
     role: 'QC',
     allowedUbpIds: null,
   });
 
-  await upsertUser('viewer@pln.co.id', {
-    name: 'Ahmad Rizal (Viewer)',
+  await upsertUser('viewer@TODO_REKADAYA_DOMAIN', {
+    name: 'Rekadaya Viewer',
     passwordHash: viewerPassword,
     role: 'VIEWER',
     allowedUbpIds: null,
   });
 
-  console.log('  ✅ Users seeded (admin@pln.co.id, input@pln.co.id, validator@pln.co.id, viewer@pln.co.id)');
+  console.log('  ✅ Users seeded (admin@TODO_REKADAYA_DOMAIN, input@TODO_REKADAYA_DOMAIN, validator@TODO_REKADAYA_DOMAIN, viewer@TODO_REKADAYA_DOMAIN)');
 
   // ==============================
-  // 2. UBPs & UNIT PEMBANGKIT
+  // 2. UBPs & UNIT PEMBANGKIT (Neutral Dummy Plants)
   // ==============================
   const unitMappings = [
-    { ubp: 'UBP SURALAYA', units: ['PLTU Suralaya Unit 1', 'PLTU Suralaya Unit 2', 'PLTU Suralaya Unit 3', 'PLTU Suralaya Unit 4'] },
-    { ubp: 'UBP BALI', units: ['PLTG Pesanggaran Unit 1', 'PLTG Pesanggaran Unit 2', 'PLTG Gilimanuk Unit 1'] },
-    { ubp: 'UBP CILEGON', units: ['PLTGU Cilegon Blok 1'] },
-    { ubp: 'UBP BARRU', units: ['PLTU Barru Unit 1', 'PLTU Barru Unit 2'] },
-    { ubp: 'UBP PRIOK', units: ['PLTGU Priok Blok 1', 'PLTGU Priok Blok 2', 'PLTGU Priok Blok 3'] },
-    { ubp: 'UBP KAMOJANG', units: ['PLTP Kamojang Unit 1', 'PLTP Kamojang Unit 2', 'PLTP Darajat Unit 1'] },
-    { ubp: 'UBP BANTEN 3 LONTAR', units: ['PLTU Lontar Unit 1', 'PLTU Lontar Unit 2', 'PLTU Lontar Unit 3'] },
-    { ubp: 'UBP SAGULING', units: ['PLTA Saguling Unit 1', 'PLTA Saguling Unit 2', 'PLTA Saguling Unit 3'] },
-    { ubp: 'UBP HOLTEKAMP', units: ['PLTU Holtekamp Unit 1'] },
-    { ubp: 'UBP MAHAKAM', units: ['PLTG Mahakam Unit 1', 'PLTG Mahakam Unit 2'] },
-    { ubp: 'UBP JAMBI', units: ['PLTD Jambi Unit 1'] },
-    { ubp: 'UBP KEPULAUAN RIAU', units: ['PLTU Kepulauan Riau Unit 1'] },
-    { ubp: 'UBP TELLO', units: ['PLTD Tello Unit 1', 'PLTU Tello Unit 1'] },
-    { ubp: 'UBP BARITO', units: ['PLTD Barito Unit 1'] },
-    { ubp: 'UBP BENGKULU', units: ['PLTA Musi Unit 1', 'PLTA Musi Unit 2'] },
-    { ubp: 'UBP PANGKALAN SUSU', units: ['PLTU Pangkalan Susu Unit 1', 'PLTU Pangkalan Susu Unit 2'] },
-    { ubp: 'UBP SEMARANG', units: ['PLTGU Tambak Lorok Blok 1', 'PLTGU Tambak Lorok Blok 2'] },
-    { ubp: 'UBP BANTEN 1 SURALAYA', units: ['PLTU Banten 1 Suralaya Unit 1'] },
-    { ubp: 'UBP ASAM ASAM', units: ['PLTU Asam-Asam Unit 1', 'PLTU Asam-Asam Unit 2'] },
-    { ubp: 'UBP OMBILIN', units: ['PLTU Ombilin Unit 1', 'PLTU Ombilin Unit 2'] },
-    { ubp: 'UBP MRICA', units: ['PLTA Mrica Unit 1', 'PLTA Mrica Unit 2'] },
-    { ubp: 'UBP SINGKAWANG', units: ['PLTU Singkawang Unit 1'] },
-    { ubp: 'UBP PAPUA MALUKU', units: ['PLTD Papua Unit 1'] },
-    { ubp: 'UBP BANTEN 2 LABUAN', units: ['PLTU Labuan Unit 1', 'PLTU Labuan Unit 2'] },
-    { ubp: 'UBP JAWA TENGAH 2 ADIPALA', units: ['PLTU Adipala Unit 1'] },
-    { ubp: 'UBP BUKIT TINGGI', units: ['PLTA Maninjau Unit 1', 'PLTA Maninjau Unit 2', 'PLTA Singkarak Unit 1'] },
-    { ubp: 'UBP TELUK SIRIH', units: ['PLTU Teluk Sirih Unit 1'] },
-    { ubp: 'UBP JATIGEDE', units: ['PLTA Jatigede Unit 1'] },
-    { ubp: 'UBP PEMELIHARAAN', units: ['Workshop Pemeliharaan Pusat'] },
-    { ubp: 'UBP BERAU', units: ['PLTU Berau Unit 1'] },
-    { ubp: 'UBP LABUHAN ANGIN', units: ['PLTU Labuhan Angin Unit 1'] },
-    { ubp: 'UBP SANGGAU', units: ['PLTU Sanggau Unit 1'] },
-    { ubp: 'UBP JERANJANG', units: ['PLTU Jeranjang Unit 1', 'PLTU Jeranjang Unit 2'] },
-    { ubp: 'UBP SINTANG', units: ['PLTU Sintang Unit 1'] },
-    { ubp: 'UBP KERAMASAN', units: ['PLTG Keramasan Unit 1'] },
-    { ubp: 'UBP GRATI', units: ['PLTGU Grati Blok 1', 'PLTGU Grati Blok 2'] },
-    { ubp: 'UBP PELABUHAN RATU', units: ['PLTU Pelabuhan Ratu Unit 1', 'PLTU Pelabuhan Ratu Unit 2'] },
+    { ubp: 'PLANT ALPHA', units: ['Unit 1 (Steam)', 'Unit 2 (Steam)', 'Unit 3 (Steam)', 'Unit 4 (Steam)'] },
+    { ubp: 'PLANT BETA', units: ['Unit 1 (Gas)', 'Unit 2 (Gas)', 'Unit 3 (Combined Cycle)'] },
+    { ubp: 'PLANT GAMMA', units: ['Block 1 (Combined Cycle)'] },
+    { ubp: 'PLANT DELTA', units: ['Unit 1 (Thermal)', 'Unit 2 (Thermal)'] },
+    { ubp: 'PLANT EPSILON', units: ['Block 1 (Combined Cycle)', 'Block 2 (Combined Cycle)'] },
+    { ubp: 'PLANT ZETA', units: ['Unit 1 (Geothermal)', 'Unit 2 (Geothermal)'] },
+    { ubp: 'PLANT ETA', units: ['Unit 1 (Hydro)', 'Unit 2 (Hydro)', 'Unit 3 (Hydro)'] },
+    { ubp: 'PLANT THETA', units: ['Unit 1 (Diesel)'] },
+    { ubp: 'PLANT IOTA', units: ['Unit 1 (Steam)', 'Unit 2 (Steam)'] },
+    { ubp: 'PLANT KAPPA', units: ['Central Maintenance Workshop'] },
   ];
 
   for (const mapping of unitMappings) {
@@ -185,10 +158,10 @@ async function main() {
   console.log('');
   console.log('🎉 Clean Seeding complete!');
   console.log('📋 Login credentials:');
-  console.log('  Admin:     admin@pln.co.id / admin123');
-  console.log('  Input:     input@pln.co.id / input123');
-  console.log('  Validator: validator@pln.co.id / validator123');
-  console.log('  Viewer:    viewer@pln.co.id / viewer123');
+  console.log('  Admin:     admin@TODO_REKADAYA_DOMAIN / [SEED_ADMIN_PASSWORD]');
+  console.log('  Input:     input@TODO_REKADAYA_DOMAIN / [SEED_INPUT_PASSWORD]');
+  console.log('  Validator: validator@TODO_REKADAYA_DOMAIN / [SEED_VALIDATOR_PASSWORD]');
+  console.log('  Viewer:    viewer@TODO_REKADAYA_DOMAIN / [SEED_VIEWER_PASSWORD]');
 }
 
 main()

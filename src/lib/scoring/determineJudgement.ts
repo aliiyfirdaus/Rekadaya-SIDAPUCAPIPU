@@ -4,7 +4,7 @@ import { SCORE_TO_JUDGEMENT } from '@/types';
 /**
  * Menentukan label judgement berdasarkan skor nilai pengujian.
  * 
- * Pemetaan Skor PLN:
+ * Pemetaan Skor Assessment:
  * - 5 → GOOD
  * - 4 → FAIR
  * - 2 → POOR

@@ -3,7 +3,7 @@ import { JUDGEMENT_SEVERITY } from '@/types';
 
 /**
  * Agregasi status kondisi aset menggunakan metode Kondisi Terburuk (Worst-Case Logic).
- * Sesuai standar PLN, agregasi kesehatan peralatan ditentukan oleh parameter dengan tingkat keparahan tertinggi.
+ * Sesuai standar assessment, agregasi kesehatan peralatan ditentukan oleh parameter dengan tingkat keparahan tertinggi.
  * Urutan Keparahan: BAD > POOR > FAIR > GOOD
  * 
  * @param judgements - Array label judgement dari parameter hasil pengujian

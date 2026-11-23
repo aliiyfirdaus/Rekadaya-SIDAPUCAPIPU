@@ -188,7 +188,7 @@ export function matchesQualitativeText(inputVal: any, targetThreshold: string | 
   // 1. Direct text equality match (e.g. input "JERNIH" === target "JERNIH")
   if (inputStr === targetClean) return true;
 
-  // 2. Predefined PLN dictionary mapping lookup (e.g. input "NORMAL" -> 0, target "TIDAK ADA" -> 0)
+  // 2. Predefined dictionary mapping lookup (e.g. input "NORMAL" -> 0, target "TIDAK ADA" -> 0)
   const inputNum = mapQualitativeValueToNumber(inputStr);
   const targetNum = mapQualitativeValueToNumber(targetClean);
   if (inputNum !== null && targetNum !== null && inputNum === targetNum) {
