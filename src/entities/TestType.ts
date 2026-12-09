@@ -24,7 +24,7 @@ export class TestType {
   @Column({ type: 'varchar', length: 255 })
   name!: string;
 
-  @Column({ name: 'jenis_asset_id', type: 'varchar', length: 255, nullable: true })
+  @Column({ name: 'jenis_asset_id', type: 'uuid', nullable: true })
   jenisAssetId!: string | null;
 
   @ManyToOne('JenisAsset', 'testTypes', { onDelete: 'SET NULL', nullable: true })
