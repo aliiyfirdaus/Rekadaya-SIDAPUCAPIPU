@@ -3,7 +3,7 @@ import { AppDataSource } from '@/lib/data-source';
 import { DataSource } from 'typeorm';
 
 /**
- * Database connection manager for TypeORM + Oracle.
+ * Database connection manager for TypeORM + PostgreSQL.
  * Maintains a persistent singleton DataSource on globalThis across Next.js dev hot-reloads.
  */
 
@@ -99,7 +99,7 @@ export async function getDb(): Promise<DataSource> {
         ds = AppDataSource;
       } else {
         ds = await AppDataSource.initialize();
-        console.log('TypeORM DataSource initialized (Oracle)');
+        console.log('TypeORM DataSource initialized (PostgreSQL)');
       }
 
       ensureMetadataPatch(ds);
