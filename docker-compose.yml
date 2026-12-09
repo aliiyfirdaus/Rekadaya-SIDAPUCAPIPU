@@ -1,18 +1,18 @@
 version: '3.8'
 
 services:
-  oracle:
-    image: gvenzl/oracle-xe:21-slim
-    container_name: rekadaya-oracle-db
+  postgres:
+    image: postgres:16-alpine
+    container_name: rekadaya-postgres-db
     restart: unless-stopped
     ports:
-      - '1521:1521'
+      - '5432:5432'
     environment:
-      ORACLE_PASSWORD: db_secret_2024
-      APP_USER: db_admin
-      APP_USER_PASSWORD: db_secret_2024
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sidapu
     volumes:
-      - rekadaya-db-data:/opt/oracle/oradata
+      - rekadaya-db-data:/var/lib/postgresql/data
 
 volumes:
   rekadaya-db-data:
