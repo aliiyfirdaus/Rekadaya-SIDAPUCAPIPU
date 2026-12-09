@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { DataSource } from 'typeorm';
+import { DataSource, type DataSourceOptions } from 'typeorm';
 import fs from 'fs';
 import path from 'path';
 
@@ -47,65 +47,68 @@ import { ReportDirectory } from '@/entities/ReportDirectory';
 import { ReportFile } from '@/entities/ReportFile';
 
 /**
- * TypeORM DataSource configuration for Oracle Database.
+ * TypeORM DataSource configuration for PostgreSQL.
  *
  * Connection parameters are read from environment variables:
- * - ORACLE_HOST
- * - ORACLE_PORT
- * - ORACLE_SID (or ORACLE_SERVICE_NAME)
- * - ORACLE_USER
- * - ORACLE_PASSWORD
+ * - DATABASE_URL (preferred, provided by Railway Postgres, e.g.
+ *   postgresql://user:password@host:5432/dbname)
+ * - or PGHOST / PGPORT / PGUSER / PGPASSWORD / PGDATABASE
  *
- * For development, use Oracle XE in Docker.
+ * For local development, use PostgreSQL in Docker (see docker-compose.yml).
  */
 const globalForDataSource = globalThis as unknown as {
   appDataSource: DataSource | null;
 };
 
 // [SEC-02] Validate required env vars at startup — no hardcoded fallback credentials
-const oracleUser = process.env.ORACLE_USER;
-const oraclePassword = process.env.ORACLE_PASSWORD;
+const databaseUrl = process.env.DATABASE_URL;
+const pgUser = process.env.PGUSER || process.env.PG_USER;
+const pgPassword = process.env.PGPASSWORD || process.env.PG_PASSWORD;
 
-if (!oracleUser || !oraclePassword) {
+if (!databaseUrl && (!pgUser || !pgPassword)) {
   throw new Error(
-    '[data-source] ORACLE_USER dan ORACLE_PASSWORD harus di-set di environment variables. ' +
+    '[data-source] DATABASE_URL atau PGUSER dan PGPASSWORD harus di-set di environment variables. ' +
     'Salin .env.example ke .env dan isi dengan nilai yang sesuai.'
   );
 }
 
-export const AppDataSource = globalForDataSource.appDataSource || new DataSource({
-  type: 'oracle',
-  host: process.env.ORACLE_HOST || 'localhost',
-  port: parseInt(process.env.ORACLE_PORT || '1521'),
-  serviceName: process.env.ORACLE_SERVICE_NAME || process.env.ORACLE_SID || 'XEPDB1',
-  username: oracleUser,
-  password: oraclePassword,
-  entities: [
-    Ubp,
-    UnitPembangkit,
-    JenisAsset,
-    Asset,
-    TestType,
-    Parameter,
-    DamageMechanism,
-    Criteria,
-    TestSession,
-    TestResult,
-    User,
-    AuditLog,
-    ReportDirectory,
-    ReportFile,
-  ],
-  synchronize: false, // Disabled in production (schema is managed via sync-db.ts script)
-  logging: process.env.NODE_ENV === 'development' ? ['query', 'error'] : ['error'],
-  // Oracle-specific options
-  extra: {
-    // Connection pool settings
-    poolMin: 2,
-    poolMax: 10,
-    poolIncrement: 1,
-  },
-});
+const entities = [
+  Ubp,
+  UnitPembangkit,
+  JenisAsset,
+  Asset,
+  TestType,
+  Parameter,
+  DamageMechanism,
+  Criteria,
+  TestSession,
+  TestResult,
+  User,
+  AuditLog,
+  ReportDirectory,
+  ReportFile,
+];
+
+const dataSourceOptions: DataSourceOptions = databaseUrl
+  ? {
+      type: 'postgres',
+      url: databaseUrl,
+      entities,
+      synchronize: false, // Disabled in production (schema is managed via sync-db.ts script)
+      logging: process.env.NODE_ENV === 'development' ? ['query', 'error'] : ['error'],
+    }
+  : {
+      type: 'postgres',
+      host: process.env.PGHOST || 'localhost',
+      port: parseInt(process.env.PGPORT || '5432', 10),
+      username: pgUser,
+      password: pgPassword,
+      database: process.env.PGDATABASE || 'sidapu',
+      entities,
+      synchronize: false, // Disabled in production (schema is managed via sync-db.ts script)
+      logging: process.env.NODE_ENV === 'development' ? ['query', 'error'] : ['error'],
+    };
+
+export const AppDataSource = globalForDataSource.appDataSource || new DataSource(dataSourceOptions);
 
 globalForDataSource.appDataSource = AppDataSource;
-
