@@ -3,13 +3,14 @@
 -- File: src/scripts/migrations/rename-pln-to-rekadaya.sql
 -- ==============================================================================
 -- PANDUAN PENGGUNAAN:
--- 1. Script ini dijalankan pada database Oracle yang berisi data riil PLN.
--- 2. Jalankan langsung via docker exec atau SQL*Plus:
---      docker exec -i siat-oracle sqlplus siat_admin/siat_secret_2024@//localhost:1521/XEPDB1 < src/scripts/migrations/rename-pln-to-rekadaya.sql
+-- 1. Script ini dijalankan pada database PostgreSQL yang berisi data riil PLN.
+-- 2. Jalankan langsung via psql:
+--    psql "$DATABASE_URL" -f src/scripts/migrations/rename-pln-to-rekadaya.sql
+--    atau via docker exec:
+--    docker exec -i postgres psql -U postgres -d sidapu < src/scripts/migrations/rename-pln-to-rekadaya.sql
 -- ==============================================================================
 
-SET ECHO ON;
-SET FEEDBACK ON;
+BEGIN;
 
 -- 1. Update Domain Email Pengguna Sistem dari @pln.co.id menjadi @rekadaya.co.id
 UPDATE "app_user"
@@ -28,7 +29,4 @@ WHERE "standard" LIKE '%PLN%';
 
 COMMIT;
 
-PROMPT ==============================================================================;
-PROMPT Migrasi Rebranding PLN ke PT Rekadaya selesai dijalankan.;
-PROMPT ==============================================================================;
-EXIT;
+-- Migrasi Rebranding PLN ke PT Rekadaya selesai dijalankan.
