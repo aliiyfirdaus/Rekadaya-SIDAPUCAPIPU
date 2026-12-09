@@ -39,7 +39,7 @@ export class TestResult {
   @Column({ type: 'decimal', precision: 20, scale: 6, nullable: true })
   value!: number | null;
 
-  @Column({ name: 'is_not_applicable', type: 'smallint', default: 0 })
+  @Column({ name: 'is_not_applicable', type: 'boolean', default: false })
   isNotApplicable!: boolean;
 
   @Column({ type: 'decimal', precision: 10, scale: 2, nullable: true })
