@@ -26,10 +26,10 @@ export class AuditLog {
   @Column({ name: 'entity_id', type: 'uuid' })
   entityId!: string;
 
-  @Column({ name: 'before_data', type: 'clob', nullable: true })
+  @Column({ name: 'before_data', type: 'text', nullable: true })
   beforeData!: string | null;
 
-  @Column({ name: 'after_data', type: 'clob', nullable: true })
+  @Column({ name: 'after_data', type: 'text', nullable: true })
   afterData!: string | null;
 
   @Index()
