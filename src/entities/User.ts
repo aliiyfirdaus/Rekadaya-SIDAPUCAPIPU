@@ -32,7 +32,7 @@ export class User {
   @Column({ name: 'allowed_ubp_ids', type: 'varchar', length: 2000, nullable: true })
   allowedUbpIds!: string | null;
 
-  @Column({ name: 'is_active', type: 'smallint', default: 1 })
+  @Column({ name: 'is_active', type: 'boolean', default: true })
   isActive!: boolean;
 
   @OneToMany('TestSession', 'createdBy')
