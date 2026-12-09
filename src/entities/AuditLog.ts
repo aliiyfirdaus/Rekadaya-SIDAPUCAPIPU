@@ -12,7 +12,7 @@ export class AuditLog {
   id!: string;
 
   @Index()
-  @Column({ name: 'user_id', type: 'varchar', length: 36 })
+  @Column({ name: 'user_id', type: 'uuid' })
   userId!: string;
 
   @Column({ type: 'varchar', length: 100 })
@@ -23,7 +23,7 @@ export class AuditLog {
   entity!: string;
 
   @Index()
-  @Column({ name: 'entity_id', type: 'varchar', length: 36 })
+  @Column({ name: 'entity_id', type: 'uuid' })
   entityId!: string;
 
   @Column({ name: 'before_data', type: 'clob', nullable: true })

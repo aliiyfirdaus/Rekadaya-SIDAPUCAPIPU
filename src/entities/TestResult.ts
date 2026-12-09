@@ -21,7 +21,7 @@ export class TestResult {
   id!: string;
 
   @Index()
-  @Column({ name: 'test_session_id', type: 'varchar', length: 36 })
+  @Column({ name: 'test_session_id', type: 'uuid' })
   testSessionId!: string;
 
   @ManyToOne('TestSession', 'testResults', { onDelete: 'CASCADE' })
@@ -29,7 +29,7 @@ export class TestResult {
   testSession!: TestSession;
 
   @Index()
-  @Column({ name: 'parameter_id', type: 'varchar', length: 36 })
+  @Column({ name: 'parameter_id', type: 'uuid' })
   parameterId!: string;
 
   @ManyToOne('Parameter', 'testResults')

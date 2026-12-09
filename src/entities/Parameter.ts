@@ -25,7 +25,7 @@ export class Parameter {
   id!: string;
 
   @Index()
-  @Column({ name: 'test_type_id', type: 'varchar', length: 36 })
+  @Column({ name: 'test_type_id', type: 'uuid' })
   testTypeId!: string;
 
   @ManyToOne('TestType', 'parameters')

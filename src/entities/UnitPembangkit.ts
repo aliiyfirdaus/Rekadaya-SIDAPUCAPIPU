@@ -24,7 +24,7 @@ export class UnitPembangkit {
   name!: string;
 
   @Index()
-  @Column({ name: 'ubp_id', type: 'varchar', length: 36 })
+  @Column({ name: 'ubp_id', type: 'uuid' })
   ubpId!: string;
 
   @ManyToOne('Ubp', 'unitPembangkit')

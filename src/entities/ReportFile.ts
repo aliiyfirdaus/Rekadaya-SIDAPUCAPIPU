@@ -32,7 +32,7 @@ export class ReportFile {
   mimeType!: string;
 
   @Index()
-  @Column({ name: 'directory_id', type: 'varchar', length: 36 })
+  @Column({ name: 'directory_id', type: 'uuid' })
   directoryId!: string;
 
   @ManyToOne('ReportDirectory', 'files', { onDelete: 'CASCADE' })
@@ -40,7 +40,7 @@ export class ReportFile {
   directory!: ReportDirectory;
 
   @Index()
-  @Column({ name: 'uploaded_by_id', type: 'varchar', length: 36 })
+  @Column({ name: 'uploaded_by_id', type: 'uuid' })
   uploadedById!: string;
 
   @ManyToOne('User')

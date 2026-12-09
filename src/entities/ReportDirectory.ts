@@ -23,7 +23,7 @@ export class ReportDirectory {
   name!: string;
 
   @Index()
-  @Column({ name: 'parent_id', type: 'varchar', length: 36, nullable: true })
+  @Column({ name: 'parent_id', type: 'uuid', nullable: true })
   parentId!: string | null;
 
   @ManyToOne('ReportDirectory', 'children', { onDelete: 'CASCADE', nullable: true })

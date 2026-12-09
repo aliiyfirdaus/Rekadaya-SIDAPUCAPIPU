@@ -23,7 +23,7 @@ export class TestSession {
   id!: string;
 
   @Index()
-  @Column({ name: 'asset_id', type: 'varchar', length: 36 })
+  @Column({ name: 'asset_id', type: 'uuid' })
   assetId!: string;
 
   @ManyToOne('Asset', 'testSessions')
@@ -47,14 +47,14 @@ export class TestSession {
   status!: DataStatus;
 
   @Index()
-  @Column({ name: 'created_by_id', type: 'varchar', length: 36 })
+  @Column({ name: 'created_by_id', type: 'uuid' })
   createdById!: string;
 
   @ManyToOne('User', 'createdSessions')
   @JoinColumn({ name: 'created_by_id' })
   createdBy!: User;
 
-  @Column({ name: 'validated_by_id', type: 'varchar', length: 36, nullable: true })
+  @Column({ name: 'validated_by_id', type: 'uuid', nullable: true })
   validatedById!: string | null;
 
   @ManyToOne('User', 'validatedSessions', { nullable: true })

@@ -18,7 +18,7 @@ export class Criteria {
   id!: string;
 
   @Index()
-  @Column({ name: 'parameter_id', type: 'varchar', length: 36 })
+  @Column({ name: 'parameter_id', type: 'uuid' })
   parameterId!: string;
 
   @ManyToOne('Parameter', 'criteria')
@@ -44,7 +44,7 @@ export class Criteria {
   @Column({ name: 'effective_to', type: 'timestamp', nullable: true })
   effectiveTo!: Date | null;
 
-  @Column({ name: 'created_by', type: 'varchar', length: 36 })
+  @Column({ name: 'created_by', type: 'uuid' })
   createdBy!: string;
 
   @CreateDateColumn({ name: 'created_at' })

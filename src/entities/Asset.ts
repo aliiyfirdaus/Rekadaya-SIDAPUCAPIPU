@@ -25,7 +25,7 @@ export class Asset {
   id!: string;
 
   @Index()
-  @Column({ name: 'unit_pembangkit_id', type: 'varchar', length: 36 })
+  @Column({ name: 'unit_pembangkit_id', type: 'uuid' })
   unitPembangkitId!: string;
 
   @ManyToOne('UnitPembangkit', 'assets')
@@ -36,7 +36,7 @@ export class Asset {
   name!: string;
 
   @Index()
-  @Column({ name: 'jenis_asset_id', type: 'varchar', length: 36 })
+  @Column({ name: 'jenis_asset_id', type: 'uuid' })
   jenisAssetId!: string;
 
   @ManyToOne('JenisAsset', 'assets')
